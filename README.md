@@ -186,10 +186,11 @@ records both sets of hashes.
 
 ## Access and Licensing
 
-For the terms covering original source code, see [LICENSE](LICENSE).
-The [licensing notice](LICENSE_STATUS.md) explains the separate status of model
-weights and dependencies. [Data sources](DATA_SOURCES.md) lists provider terms
-and attribution information.
+The project's original code, tests, scripts and documentation are licensed under
+the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). You may use, modify
+and redistribute them, including commercially, under the license terms.
+Model weights, datasets and third-party components have separate terms. See
+[rights and permissions](LICENSE_STATUS.md) and [data sources](DATA_SOURCES.md).
 
 No images or patient-level predictions should be submitted in issues. Report
 software problems with synthetic examples and aggregate results instead.

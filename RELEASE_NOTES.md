@@ -58,8 +58,10 @@ follow-up stopped at its solver iteration limit before final validation.
 
 No datasets, patient-level records, personal paths, credentials, or PanDerm
 checkpoint are included. Checkpoint weights are not stored in Git history.
-Source-code and weight licensing remain distinct and unresolved. The owner has
-approved public visibility; public access alone is not an open-source license.
+At the time of the v0.1 release, the owner had approved public visibility and
+had not selected a general license for the code or weights. The project's
+original code is now available under [Apache 2.0](LICENSE). The archived weights
+have [separate terms](LICENSE_STATUS.md).
 
 ## Asset
 
