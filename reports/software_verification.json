@@ -49,5 +49,33 @@
     "new_dataset_inference": false,
     "new_model_asset_release": false,
     "scope": "Source and packaging regression tests, including research inference helper compatibility; no new clinical-performance confirmation."
+  },
+  "november_public_checkout": {
+    "verified_on": "2026-11-19",
+    "device": "native Windows CPU",
+    "python": "3.12.3",
+    "runtime_versions": {
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.3",
+      "pandas": "3.0.1",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0"
+    },
+    "command": "python -m unittest discover -p 'test_*.py' -v",
+    "unittest_summary": {
+      "tests_run": 847,
+      "reported_skips": 11,
+      "failures": 0,
+      "errors": 0
+    },
+    "log_sha256": "0ddcc8a8a37c72326c27aeb53160e33ae6a50ac1792a3f07800ab9ac241e947c",
+    "skip_scope": "Private evidence and source images, pinned WSL-only contrast checks, and Windows symlink privileges. unittest includes a class-level skip in its skip count.",
+    "nested_image_overlap_audit": {
+      "command": "python -m unittest discover -s artifacts/additional_data_20261107/image_overlap -p 'test_*.py' -v",
+      "tests_run": 5,
+      "passed": 5
+    },
+    "scope": "Publication packaging and software behavior. Scored model results come from the completed November studies."
   }
 }

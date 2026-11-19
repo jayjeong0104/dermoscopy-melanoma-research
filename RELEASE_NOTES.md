@@ -1,3 +1,15 @@
+# November research update
+
+The November studies tested changes to data diversity, sampling, training
+budget, auxiliary supervision, image borders and contrast augmentation.
+The [study ledger](reports/development_findings_20261108.md) records the results
+and the stopping decisions, including candidates stopped before scoring.
+
+The final contrast pilot detected 145/145 melanomas and raised false alarms
+from 815 to 894 versus its matched control. The publication includes research
+source, tests, aggregate findings and source licensing information. The model
+available for download is the archived v0.1 research release.
+
 # Code Update — October 9, 2026
 
 This update synchronizes reviewed source and tests. It does not create a new

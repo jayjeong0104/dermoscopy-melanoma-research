@@ -154,5 +154,14 @@
       "The comparison does not isolate the causal effect of sampling changes.",
       "No new test/HIBA inference or clinical deployment validation was performed for this code update."
     ]
+  },
+  "november_studies": {
+    "latest_study_date": "2026-11-08",
+    "development_reference": "natural_lesion_20261006",
+    "decision": "reject_contrast_pilot",
+    "seed": 42,
+    "clinical_confirmation": false,
+    "study_ledger": "development_findings_20261108.md",
+    "scored_aggregate_results": "contrast_development_20261108.json"
   }
 }

@@ -206,11 +206,15 @@ def parse_args() -> argparse.Namespace:
                         help="Count images or distinct lesions when allocating source/diagnosis sampling mass.")
     parser.add_argument("--hard-negative-weights", type=Path,
                         help="Exact training-only identity table with capped sampling weights.")
+    parser.add_argument("--sampling-policy-file", type=Path,
+                        help="Bounded source/class/patient/lesion schedule; overrides legacy sampling allocation.")
     parser.add_argument("--checkpoint-metric", choices=("image_pr_auc", "lesion_pr_auc", "lesion_operating"),
                         default="image_pr_auc", help="Legacy default preserves old resume behavior.")
     parser.add_argument("--skip-keras-validation", action="store_true",
                         help="With lesion selection and finalization-mode none, keep the full lesion "
                         "validation pass and omit duplicate Keras validation loss/image metrics.")
+    parser.add_argument("--selection-score", choices=("legacy", "direct"), default="legacy",
+                        help="Direct uses only the binary head for lesion selection, without blend search.")
     parser.add_argument("--freeze-batch-norm", action="store_true",
                         help="Freeze all BatchNorm layers, including classifier heads, for small-batch warm starts.")
     parser.add_argument("--archive-epoch-checkpoints", action="store_true",
@@ -297,6 +301,21 @@ def validate_args(args: argparse.Namespace) -> None:
     if args.checkpoint_metric == "lesion_operating" and args.finalization_mode != "none":
         raise ValueError("lesion_operating requires validation-only finalization-mode none; use the operating-policy evaluator.")
     validation_data_for_fit(args, None)
+    if args.selection_score == "direct" and (args.checkpoint_metric == "image_pr_auc" or args.finalization_mode != "none"):
+        raise ValueError("Direct selection requires lesion checkpoint selection and finalization-mode none.")
+    if args.sampling_policy_file is not None:
+        if not args.sampling_policy_file.is_file():
+            raise FileNotFoundError(f"Sampling policy not found: {args.sampling_policy_file}")
+        if args.hard_negative_weights is not None:
+            raise ValueError("Controlled sampling cannot be combined with hard-negative weights.")
+        if args.binary_target != "melanoma" or args.training_metadata_policy not in {None, "unknown"}:
+            raise ValueError("Controlled sampling requires melanoma targets and unknown metadata.")
+        if args.finalization_mode != "none" or args.steps_per_epoch is None or args.sample_fraction != 1.:
+            raise ValueError("Controlled sampling requires a fixed step budget, all policy rows and finalization-mode none.")
+        if args.positive_sampling_fraction not in {None, .25}:
+            raise ValueError("Controlled sampling fixes the melanoma fraction at 0.25.")
+        if args.gradient_accumulation_steps < 1 or args.steps_per_epoch % args.gradient_accumulation_steps:
+            raise ValueError("Controlled epoch steps must be divisible by gradient accumulation.")
     if args.sampling_unit == "lesion" and args.hard_negative_weights is not None:
         raise ValueError("Lesion sampling cannot be combined with hard-negative weights in this protocol.")
     if args.learning_rate <= 0 or args.fine_tune_learning_rate <= 0:
@@ -682,6 +701,7 @@ def build_dataset(
     mask_metadata: bool = False,
     sampling_unit: str = "image",
     sampling_mass_unit: str = "image",
+    sampling_indices: np.ndarray | None = None,
 ) -> tf.data.Dataset:
     if sampling_unit not in {"image", "lesion"}:
         raise ValueError("Unsupported sampling unit.")
@@ -689,7 +709,15 @@ def build_dataset(
         raise ValueError("Unsupported sampling mass unit.")
     if training and sampling_unit == "lesion" and "sampling_weight" in frame:
         raise ValueError("Lesion sampling cannot silently ignore hard-negative weights.")
-    if training:
+    if sampling_indices is not None:
+        indices = np.asarray(sampling_indices)
+        if (not training or indices.ndim != 1 or not len(indices) or indices.dtype.kind not in "iu"
+                or (indices < 0).any() or (indices >= len(frame)).any()):
+            raise ValueError("Controlled draw indices must identify nonempty training rows.")
+        tensors = tuple(tf.convert_to_tensor(value) for value in _tensor_slices(frame, encoder, mask_metadata))
+        dataset = tf.data.Dataset.from_tensor_slices(indices.astype("int64")).map(
+            lambda row: tuple(tf.gather(value, row) for value in tensors)).repeat()
+    elif training:
         from lesion_sampling import stratum_mass
         datasets: list[tf.data.Dataset] = []
         weights: list[float] = []
@@ -789,7 +817,7 @@ def build_dataset(
         return {"image": image, "metadata": metadata}, labels, sample_weights
 
     options = tf.data.Options()
-    options.deterministic = not training
+    options.deterministic = not training or sampling_indices is not None
     options.autotune.enabled = False
     options.threading.private_threadpool_size = data_workers
     options.threading.max_intra_op_parallelism = 1
@@ -1126,6 +1154,35 @@ def stage_resume_epoch(run_dir: Path, stage: str) -> int:
     return history_epoch
 
 
+class ControlledBudget(tf.keras.callbacks.Callback):
+    """Count consumed batches independently of mixed-precision optimizer skips."""
+
+    def __init__(self, run_dir: Path, policy: dict, stage: str, accumulation_steps: int,
+                 completed_epochs: int = 0):
+        super().__init__()
+        self.run_dir, self.policy, self.stage = run_dir, policy, stage
+        self.accumulation_steps = accumulation_steps
+        self.consumed = completed_epochs * policy["stages"][stage]["steps_per_epoch"]
+
+    def on_train_batch_end(self, batch, logs=None):
+        if logs is not None and "loss" in logs and not np.isfinite(logs["loss"]):
+            raise ValueError("Controlled training encountered non-finite loss.")
+        self.consumed += 1
+
+    def on_epoch_end(self, epoch, logs=None):
+        spec = self.policy["stages"][self.stage]
+        if self.consumed != (epoch + 1) * spec["steps_per_epoch"]:
+            raise ValueError("Controlled training did not consume the complete epoch batch budget.")
+        updates = int(self.model.optimizer.iterations.numpy())
+        if logs is not None:
+            logs["consumed_train_microbatches"] = self.consumed
+            logs["applied_optimizer_updates"] = updates
+        if epoch + 1 == spec["epochs"]:
+            from controlled_sampling import stage_budget_evidence
+            save_json(self.run_dir / f"sampling_budget_{self.stage}.json",
+                stage_budget_evidence(self.policy, self.stage, self.consumed, updates, self.accumulation_steps))
+
+
 def training_callbacks(
     run_dir: Path,
     stage: str,
@@ -1134,6 +1191,7 @@ def training_callbacks(
     initial_best: float | None = None,
     lesion_validation: "LesionValidation | None" = None,
     archive_epochs: bool = False,
+    budget_observer: tf.keras.callbacks.Callback | None = None,
 ) -> list[tf.keras.callbacks.Callback]:
     from training_callback_state import CheckpointEarlyStopping, TrainingStateBackup
 
@@ -1153,6 +1211,8 @@ def training_callbacks(
 
     monitor = lesion_validation.monitor if lesion_validation is not None else "val_high_risk_pr_auc"
     prefix = [lesion_validation] if lesion_validation is not None else []
+    if budget_observer is not None:
+        prefix.append(budget_observer)
     if archive_epochs:
         prefix.append(tf.keras.callbacks.ModelCheckpoint(
             filepath=str(run_dir / ("epoch_" + stage + "_{epoch:02d}.keras")), save_best_only=False, verbose=0))
@@ -1247,8 +1307,11 @@ RESUME_CONFIG_KEYS = (
     "reset_risk_head",
     "hard_negative_weights",
     "hard_negative_weights_sha256",
+    "sampling_policy_file",
+    "sampling_policy_file_sha256",
     "checkpoint_metric",
     "skip_keras_validation",
+    "selection_score",
     "tta_scheme",
     "minimum_operating_recall",
     "freeze_batch_norm",
@@ -1270,8 +1333,10 @@ def validate_resume_state(
     saved_config = json.loads((run_dir / "run_config.json").read_text(encoding="utf-8"))
     saved_config.setdefault("checkpoint_metric", "image_pr_auc")
     saved_config.setdefault("skip_keras_validation", False)
+    saved_config.setdefault("selection_score", "legacy")
     config = dict(config)
     config.setdefault("skip_keras_validation", False)
+    config.setdefault("selection_score", "legacy")
     saved_config.setdefault("tta_scheme", "legacy_v1")
     saved_config.setdefault("freeze_batch_norm", False)
     saved_config.setdefault("archive_epoch_checkpoints", False)
@@ -1626,13 +1691,17 @@ class LesionValidation(tf.keras.callbacks.Callback):
     """Publish validation-only lesion metrics before checkpoint/LR callbacks run."""
 
     def __init__(self, frame: pd.DataFrame, dataset: tf.data.Dataset,
-                 binary_target: str, minimum_recall: float, operating: bool = False):
+                 binary_target: str, minimum_recall: float, operating: bool = False,
+                 selection_score: str = "legacy"):
         super().__init__()
         self.frame = frame
         self.dataset = dataset
         self.binary_target = binary_target
         self.minimum_recall = minimum_recall
         self.operating = operating
+        if selection_score not in {"legacy", "direct"}:
+            raise ValueError("Unsupported lesion selection score.")
+        self.selection_score = selection_score
         self.monitor = "val_operating_score" if operating else "val_lesion_pr_auc"
 
     def on_epoch_end(self, epoch: int, logs: dict | None = None) -> None:
@@ -1644,10 +1713,14 @@ class LesionValidation(tf.keras.callbacks.Callback):
         if not np.isfinite(direct).all() or not np.isfinite(diagnosis).all():
             raise ValueError("Non-finite lesion validation predictions; refusing to save a checkpoint.")
         lesions, lesion_diagnosis = aggregate_predictions_by_lesion(self.frame, direct, diagnosis)
-        blend, probabilities, _ = select_probability_blend(
-            lesions.target.to_numpy(), lesions.probability.to_numpy(),
-            diagnosis_target_probabilities(lesion_diagnosis, self.binary_target),
-        )
+        if self.selection_score == "direct":
+            probabilities = lesions.probability.to_numpy()
+            blend = {"direct_weight": 1.}
+        else:
+            blend, probabilities, _ = select_probability_blend(
+                lesions.target.to_numpy(), lesions.probability.to_numpy(),
+                diagnosis_target_probabilities(lesion_diagnosis, self.binary_target),
+            )
         metrics = operating_metrics(lesions.target.to_numpy(), probabilities, self.minimum_recall)
         logs.update({f"val_lesion_{name}": metrics[name] for name in
                      ("pr_auc", "roc_auc", "specificity", "recall", "precision", "threshold")})
@@ -1655,6 +1728,10 @@ class LesionValidation(tf.keras.callbacks.Callback):
         print(f"\nLesion validation: AP={metrics['pr_auc']:.6f}, ROC={metrics['roc_auc']:.6f}, "
               f"specificity={metrics['specificity']:.6f} at sensitivity={metrics['recall']:.6f}", flush=True)
         if self.operating:
+            if self.selection_score == "direct":
+                # Selection-only threshold fitting; calibration and scoring live in the study driver.
+                logs["val_operating_score"] = metrics["specificity"]
+                return
             from operating_policy import DIRECT_WEIGHT, crossfit_policy, selection_score
             group_map = self.frame.groupby("lesion_id").split_group_id
             if group_map.nunique(dropna=False).ne(1).any():
@@ -1841,13 +1918,32 @@ def main() -> None:
         splits = split_by_lesion_source_and_diagnosis(
             frame, args.val_size, args.test_size, args.seed
         )
+    sampling_policy, controlled_draws = None, None
+    if args.sampling_policy_file is not None:
+        from controlled_sampling import (load_policy, exposure_report, remaining_draws,
+                                         initial_model_fingerprint, stage_budget_evidence)
+        sampling_policy, controlled_draws = load_policy(args.sampling_policy_file, splits.train)
+        if args.training_metadata_policy != "unknown":
+            raise ValueError("Controlled sampling requires unknown metadata, including resumed runs.")
+        for stage, epochs in (("head", args.head_epochs), ("finetune", args.fine_tune_epochs)):
+            spec = sampling_policy["stages"][stage]
+            if (spec["epochs"] != epochs or spec["steps_per_epoch"] != args.steps_per_epoch
+                    or spec["batch_size"] != args.batch_size):
+                raise ValueError("Sampling policy stage budget does not match training arguments.")
+        if sampling_policy["stages"]["head"]["seed"] != args.seed:
+            raise ValueError("Sampling policy seed does not match training arguments.")
     encoder = MetadataEncoder.fit(splits.train)
+    if sampling_policy is not None:
+        encoder = MetadataEncoder(float(sampling_policy["metadata_age_median"]), encoder.feature_names)
     run_dir = create_run_dir(args.output_root, args.resume_run_dir)
 
     config = vars(args).copy()
     if args.hard_negative_weights is not None:
         with args.hard_negative_weights.open("rb") as handle:
             config["hard_negative_weights_sha256"] = hashlib.file_digest(handle, "sha256").hexdigest()
+    if args.sampling_policy_file is not None:
+        with args.sampling_policy_file.open("rb") as handle:
+            config["sampling_policy_file_sha256"] = hashlib.file_digest(handle, "sha256").hexdigest()
     config = {
         key: str(value.resolve()) if isinstance(value, Path) else value
         for key, value in config.items()
@@ -1900,7 +1996,10 @@ def main() -> None:
     print(json.dumps(summary, indent=2))
 
     training_frame = splits.train
-    if args.sampling_unit == "lesion":
+    if sampling_policy is not None:
+        save_json(run_dir / "sampling_exposure_planned.json", exposure_report(training_frame, sampling_policy))
+        print("Controlled source/class/patient/lesion/photo schedule; persisted draws and shared unknown metadata.", flush=True)
+    elif args.sampling_unit == "lesion":
         from lesion_sampling import exposure_audit
         if args.positive_sampling_fraction is not None:
             save_json(run_dir / "sampling_exposure.json", exposure_audit(
@@ -1913,7 +2012,7 @@ def main() -> None:
         training_frame = attach_weights(splits.train, args.hard_negative_weights)
         print(f"Capped hard-negative sampling: {int(training_frame.sampling_weight.eq(2).sum())} "
               f"of {len(training_frame)} training images have 2x relative within-stratum exposure.")
-    train_ds = build_dataset(
+    train_ds = None if sampling_policy is not None else build_dataset(
         training_frame,
         encoder,
         args.image_size,
@@ -1928,6 +2027,18 @@ def main() -> None:
         sampling_unit=args.sampling_unit,
         sampling_mass_unit=args.sampling_mass_unit,
     )
+    def controlled_train_dataset(stage: str, completed_epochs: int):
+        indices = remaining_draws(sampling_policy, controlled_draws, stage, completed_epochs)
+        return build_dataset(training_frame, encoder, args.image_size, args.batch_size, True,
+            args.data_workers, args.seed, prefetch_batches=args.prefetch_batches,
+            mask_metadata=True, sampling_indices=indices)
+    def verify_controlled_budget(stage: str):
+        path = run_dir / f"sampling_budget_{stage}.json"
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        expected = stage_budget_evidence(sampling_policy, stage, saved["microbatches"],
+                                         saved["optimizer_updates"], args.gradient_accumulation_steps)
+        if saved != expected:
+            raise ValueError("Completed controlled stage budget evidence changed.")
     val_ds = build_dataset(
         splits.val,
         encoder,
@@ -1958,7 +2069,8 @@ def main() -> None:
     def lesion_callback() -> LesionValidation | None:
         if args.checkpoint_metric in {"lesion_pr_auc", "lesion_operating"}:
             return LesionValidation(splits.val, val_ds, args.binary_target, args.minimum_operating_recall,
-                                    operating=args.checkpoint_metric == "lesion_operating")
+                                    operating=args.checkpoint_metric == "lesion_operating",
+                                    selection_score=args.selection_score)
         return None
 
     pretrained_weights = None if args.weights == "none" else args.weights
@@ -1982,6 +2094,14 @@ def main() -> None:
         save_json(run_dir / "warm_start.json", warm_start)
         print("Warm-start summary:")
         print(json.dumps(warm_start, indent=2))
+    if sampling_policy is not None:
+        initial = initial_model_fingerprint(model)
+        initial_path = run_dir / "model_initialization.json"
+        if initial_path.exists():
+            if json.loads(initial_path.read_text(encoding="utf-8")) != initial:
+                raise ValueError("Initial model variables changed since this controlled run began.")
+        else:
+            save_json(initial_path, initial)
     compile_model(
         model,
         args.learning_rate,
@@ -2007,6 +2127,8 @@ def main() -> None:
     if head_completed < args.head_epochs:
         backup_weights = run_dir / "backup_head" / "latest.weights.h5"
         if head_completed and not backup_weights.exists():
+            if sampling_policy is not None:
+                raise ValueError("Controlled resume requires the latest head recovery backup.")
             if not head_path.exists():
                 raise FileNotFoundError(
                     "Partial head history has neither a recovery backup nor a best model."
@@ -2027,7 +2149,7 @@ def main() -> None:
         if head_completed:
             print(f"Resuming head training at epoch {head_completed + 1}/{args.head_epochs}.")
         model.fit(
-            train_ds,
+            controlled_train_dataset("head", head_completed) if sampling_policy is not None else train_ds,
             validation_data=validation_data_for_fit(args, val_ds),
             steps_per_epoch=steps_per_epoch,
             initial_epoch=head_completed,
@@ -2035,16 +2157,20 @@ def main() -> None:
             callbacks=training_callbacks(
                 run_dir,
                 "head",
-                patience=3,
+                patience=max(3, args.head_epochs) if sampling_policy is not None else 3,
                 append_history=head_completed > 0,
                 initial_best=head_best,
                 lesion_validation=lesion_callback(),
                 archive_epochs=args.archive_epoch_checkpoints,
+                budget_observer=ControlledBudget(run_dir, sampling_policy, "head", args.gradient_accumulation_steps,
+                                                 head_completed) if sampling_policy is not None else None,
             ),
             verbose=args.fit_verbose,
         )
     else:
         print(f"Head training already completed ({head_completed}/{args.head_epochs} epochs).")
+    if sampling_policy is not None:
+        verify_controlled_budget("head")
     if not head_path.exists():
         raise FileNotFoundError(f"Head checkpoint was not produced: {head_path}")
     history_frames = [stage_history(run_dir, "head").assign(stage="head")]
@@ -2079,6 +2205,8 @@ def main() -> None:
         if fine_completed < args.fine_tune_epochs:
             backup_weights = run_dir / "backup_finetune" / "latest.weights.h5"
             if fine_completed and not backup_weights.exists():
+                if sampling_policy is not None:
+                    raise ValueError("Controlled resume requires the latest fine-tune recovery backup.")
                 if not fine_path.exists():
                     raise FileNotFoundError(
                         "Partial fine-tune history has neither a recovery backup nor a best model."
@@ -2103,7 +2231,7 @@ def main() -> None:
                     f"{args.fine_tune_epochs}."
                 )
             model.fit(
-                train_ds,
+                controlled_train_dataset("finetune", fine_completed) if sampling_policy is not None else train_ds,
                 validation_data=validation_data_for_fit(args, val_ds),
                 steps_per_epoch=steps_per_epoch,
                 initial_epoch=fine_completed,
@@ -2111,11 +2239,13 @@ def main() -> None:
                 callbacks=training_callbacks(
                     run_dir,
                     "finetune",
-                    patience=5,
+                    patience=max(5, args.fine_tune_epochs) if sampling_policy is not None else 5,
                     append_history=fine_completed > 0,
                     initial_best=fine_best,
                     lesion_validation=lesion_callback(),
                     archive_epochs=args.archive_epoch_checkpoints,
+                    budget_observer=ControlledBudget(run_dir, sampling_policy, "finetune", args.gradient_accumulation_steps,
+                                                     fine_completed) if sampling_policy is not None else None,
                 ),
                 verbose=args.fit_verbose,
             )
@@ -2125,6 +2255,8 @@ def main() -> None:
                 f"Fine-tuning already completed ({fine_completed}/"
                 f"{args.fine_tune_epochs} epochs)."
             )
+        if sampling_policy is not None:
+            verify_controlled_budget("finetune")
         if not fine_path.exists():
             raise FileNotFoundError(f"Fine-tune checkpoint was not produced: {fine_path}")
         history_frames.append(stage_history(run_dir, "finetune").assign(stage="finetune"))
@@ -2134,6 +2266,9 @@ def main() -> None:
     gc.collect()
     history = pd.concat(history_frames, ignore_index=True)
     history.to_csv(run_dir / "training_history.csv", index=False)
+    if sampling_policy is not None:
+        completed = {stage: len(stage_history(run_dir, stage)) for stage in ("head", "finetune")}
+        save_json(run_dir / "sampling_exposure_consumed.json", exposure_report(training_frame, sampling_policy, completed))
     plot_history(history_frames, run_dir / "training_curves.png")
 
     if args.finalization_mode == "none":

@@ -1,5 +1,23 @@
 # Never commit datasets, patient-level tables, local runs, or model binaries.
-artifacts/
+/artifacts/**
+# Only published audit programs may be tracked under the run-data tree.
+!/artifacts/additional_data_20261107/
+!/artifacts/additional_data_20261107/image_overlap/
+!/artifacts/additional_data_20261107/local_inventory/
+!/artifacts/bcn_remaining_20261106/
+!/artifacts/bcn_remaining_20261106/audit/
+!/artifacts/progress_review_20261007/
+!/artifacts/siim_diversity_20261104/
+!/artifacts/additional_data_20261107/image_overlap/audit_milk10k_images.py
+!/artifacts/additional_data_20261107/image_overlap/test_audit_milk10k_images.py
+!/artifacts/additional_data_20261107/image_overlap/verify_image_overlap.py
+!/artifacts/additional_data_20261107/local_inventory/build_local_inventory.py
+!/artifacts/additional_data_20261107/local_inventory/match_candidate_metadata.py
+!/artifacts/additional_data_20261107/local_inventory/verify_final_image_screen.py
+!/artifacts/additional_data_20261107/local_inventory/verify_final_metadata.py
+!/artifacts/bcn_remaining_20261106/audit/audit_remaining.py
+!/artifacts/progress_review_20261007/audit_cohort_signal.py
+!/artifacts/siim_diversity_20261104/verify_final_artifacts.py
 data/
 models/*.keras
 models/*.h5

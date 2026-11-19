@@ -1,14 +1,14 @@
-# Licensing Status
+# Rights and permissions
 
-The owner has not yet selected an original-source-code license for this snapshot.
-Repository access alone is not an MIT or other open-source license grant.
+| Material | Terms for this snapshot |
+| --- | --- |
+| Original project code, tests and documentation | The copyright holders reserve their rights. The [root rights notice](LICENSE) records the current status. Obtain permission for use beyond the rights supplied by applicable law and GitHub's terms. |
+| Archived v0.1 model weights | The checkpoint is available as a research release. No general downstream weight license has been issued. The [model card](MODEL_CARD.md) identifies the checkpoint and its intended use. |
+| Later development checkpoints | Training and evaluation reports identify local runs by hash. A hash or aggregate result conveys no permission to distribute a checkpoint. |
+| Dermoscopy datasets, source annotations and metadata | Obtain the files from their providers under the terms in [Data and upstream provenance](DATA_SOURCES.md). The repository distributes aggregate project results. |
+| Runtime libraries and pretrained components | Their providers' terms apply separately. See [upstream software and weights](DATA_SOURCES.md#software-and-pretrained-weights). |
 
-The trained checkpoint is published as a research artifact at its owner's request.
-No blanket license for commercial or clinical use is asserted. Model weights,
-training datasets, upstream pretrained weights, and third-party source are not
-automatically covered by a future license for this project's original code.
-
-Before downstream reuse or redistribution, confirm the applicable dataset/upstream
-terms and the owner's intended weight license. Public visibility alone is not an
-open-source license grant or a determination of downstream legal rights.
-See DATA_SOURCES.md for original sources. No datasets are redistributed here.
+To request permission, contact the repository owner through GitHub and identify the
+files or checkpoint, the proposed use and whether redistribution is planned.
+For third-party material, direct the request to its rights holder. GitHub documents
+viewing and forking rights for public repositories in its [licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).

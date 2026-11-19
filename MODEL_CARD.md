@@ -83,8 +83,8 @@ independent performance gains. The diagnosis-aware follow-up stopped at its
 2,000-iteration solver limit before final fitting/evaluation. Its convergence
 check has since been repaired, but the contaminated study was not resumed.
 
-New training runs avoid that known local ancestry exposure. The latest revised
-sampling run is the development reference: under matched group-separated
+New training runs avoid that known local ancestry exposure. The October revised
+sampling run became the development reference. Under matched group-separated
 threshold calibration/scoring it detected 276 of 290 melanomas and flagged 1,056
 non-melanomas, versus 274 and 1,284 for the clean reference. This is 95.17%
 sensitivity, 72.83% specificity, and 20.72% precision on 4,177 reused development
@@ -94,6 +94,13 @@ already used this validation cohort. These results do not isolate sampling's
 causal effect or constitute an independent confirmation. The feature-head
 follow-ups did not surpass this reference while meeting the overall sensitivity
 target. See [the aggregate development report](reports/development_progress_20261007.json).
+
+In November, the strongest of two contrast-augmentation candidates by inner
+selection specificity produced 894 false alarms compared with 815 for its
+matched control on 2,132 scored development lesions. Both detected 145 of 145
+melanomas. This pilot failed the predefined acceptance criteria. The
+[November study history](reports/development_findings_20261108.md) records the
+separate protocols, source-level results and limits of the fitting diagnosis.
 
 The v0.1 release continues to distribute its original checkpoint for historical
 reproducibility, not the newer development reference.
