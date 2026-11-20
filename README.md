@@ -8,6 +8,91 @@ prediction does **not** mean that a lesion is benign or that a person is healthy
 screening decisions, treatment decisions, or use without clinical assessment.
 No claim of 95% overall accuracy or clinical readiness is made.
 
+[![Three dermoscopy cohorts supply training and calibration groups. A TensorFlow EfficientNetV2-B1 CNN produces per-view logistic scores and an auxiliary training prediction. Pooled scores are thresholded per lesion. The natural-sampling reference detected 144 melanomas and produced 756 false alarms on development scoring.](docs/model-overview.png)](docs/model-overview.svg)
+
+[Diagram credits and scoring source](docs/overview-assets/CREDITS.md)
+
+## Quickstart: run the released model on your computer
+
+Use this guide to score a dermoscopic JPEG on your CPU. The downloadable model is
+**v0.1.0-research**. The diagram above shows the later development model, which
+uses a different scoring recipe. You need 64-bit Python 3.12 and an internet
+connection for setup. Prediction runs locally and requires no API key or GPU.
+
+### 1. Get the code
+
+With [Git](https://git-scm.com/downloads) installed, open PowerShell on Windows
+or a terminal on Linux and run:
+
+```sh
+git clone https://github.com/jayjeong0104/dermoscopy-melanoma-research.git
+cd dermoscopy-melanoma-research
+```
+
+Alternatively, use **Code → Download ZIP** on GitHub, extract it, and open a
+terminal in the folder containing `predict_research.py`. Run all remaining
+commands from that folder.
+
+### 2. Install the Python environment
+
+Install [Python 3.12](https://www.python.org/downloads/) first. Choose the
+commands for your platform. They invoke the virtual environment's Python
+directly, so activation is optional.
+
+**Windows (PowerShell)**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**Linux (x86-64)**
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+### 3. Install the trained checkpoint
+
+Download the [v0.1 model ZIP (98 MB)](https://github.com/jayjeong0104/dermoscopy-melanoma-research/releases/download/v0.1.0-research/melanoma-effnetv2b1-v0.1.0-research.zip).
+Open the ZIP and copy **`melanoma-effnetv2b1-v0.1.0-research.keras`** directly
+into the repository's existing `models` folder, next to `model_manifest.json`.
+Leave the `.keras` file intact. The prediction script verifies its SHA-256 before
+loading it.
+
+### 4. Run a prediction
+
+Place one dermoscopic JPEG in the repository folder and name it `lesion.jpg`,
+or substitute its quoted path in the command. To try a public example, save the
+[original dermoscopy photograph by Braga et al.](https://commons.wikimedia.org/wiki/File:Superficial_spreading_melanoma_in_situ_on_dermoscopy.jpg)
+as `lesion.jpg`.
+
+**Windows (PowerShell)**
+
+```powershell
+.\.venv\Scripts\python.exe predict_research.py --images "lesion.jpg" --acknowledge-research-use
+```
+
+**Linux**
+
+```bash
+.venv/bin/python predict_research.py --images "lesion.jpg" --acknowledge-research-use
+```
+
+The command prints JSON in the terminal. `research_score` is the model's score
+for the lesion. `melanoma_research_flag` is `true` when that score reaches the
+archived `research_threshold` of **0.1**. This research flag does not establish
+a diagnosis. For multiple JPEG views of **one lesion**, list them after a single
+`--images` option, for example `--images "view1.jpg" "view2.jpg"`. Run the command
+separately for different lesions.
+
+If the script reports a missing checkpoint, check that the `.keras` file sits
+directly inside `models/`. If it reports a hash mismatch, download a fresh copy
+from the linked release.
+
 ## Archived Released Model
 
 `melanoma-effnetv2b1-v0.1.0-research` is the archived EfficientNetV2B1 checkpoint
@@ -15,6 +100,10 @@ distributed by the existing release. It uses 300 x 300 RGB images, an image-only
 binary head, and an auxiliary eight-category diagnosis head. The archived
 research inference recipe uses unknown metadata, legacy eight-view augmentation,
 a validation-selected output blend, temperature scaling, and threshold 0.1.
+The pinned Keras 3.15.1 environment loads the archived serialization format.
+For reproducibility, inference preserves the original `legacy_v1` eight-view
+sequence, including its repeated orientation. The CLI has no validated
+image-quality or out-of-distribution check.
 
 The 144,230,612-byte original checkpoint is distributed as a **release asset**,
 not in Git history. `models/model_manifest.json` records its exact SHA-256 and
@@ -39,7 +128,7 @@ performance estimates:
 | Reused development reference, one-view fixed-blend group-cross-fitted thresholds | 4,177 | 73.95% | 20.40% | 94.83% | 72.40% |
 
 Do not compare the two rows as an improvement or regression: their inference
-and threshold protocols differ. The inference command below implements the
+and threshold protocols differ. The quickstart implements the
 first recipe, not the cross-fitted development experiment. At the first recipe's
 operating point, 270 melanomas were detected, 21 missed, and 1,016 non-melanomas
 flagged. Average precision was 0.5799 and ROC AUC 0.9160.
@@ -92,40 +181,10 @@ fell from 96.83% to 92.06%. Validation has informed checkpoint selection and
 repeated experiments; these results are not an independent clinical confirmation
 or a demonstrated 95% sensitivity floor across sources. The fixed feature-head
 follow-ups did not improve on this reference while meeting the overall target.
-The v0.1 download below still contains the archived model, not this newer run.
+The v0.1 download in the quickstart contains the archived model.
 
 See [the aggregate development report](reports/development_progress_20261007.json)
 and [the October 7 review](PIPELINE_REVIEW_20261007.md) for protocols and limitations.
-
-## Run Research Inference
-
-Use Python 3.12. CPU inference works; NVIDIA GPU use with current TensorFlow on
-Windows uses WSL2. The dependency file records the tested CPU environment.
-Keras 3.15.1 is pinned to the checkpoint's serialization version; TensorFlow's
-minimum Keras dependency alone is not sufficient to load this artifact.
-
-```bash
-python -m venv .venv
-# Activate the environment using your operating system's usual command.
-python -m pip install -r requirements.txt
-```
-
-Download `melanoma-effnetv2b1-v0.1.0-research.zip` from the repository's
-`v0.1.0-research` release, and extract it into `models/`. Then run:
-
-```bash
-python predict_research.py --images /path/to/dermoscopic-lesion.jpg --acknowledge-research-use
-```
-
-Multiple `--images` arguments must depict **the same lesion**; they are aggregated
-into one research score. Only JPEG input is supported by this reproducibility
-entry point. It performs no validated image-quality or out-of-distribution check.
-It does not upload images or contact a server. Output is a research flag, not a
-diagnosis or a calibrated estimate of an individual's cancer risk.
-
-The command refuses a checkpoint whose SHA-256 differs from the archived model.
-It deliberately preserves the archived `legacy_v1` transform sequence, including
-its duplicate orientation, instead of silently changing evaluated preprocessing.
 
 ## Training and Tests
 

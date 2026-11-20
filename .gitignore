@@ -28,8 +28,10 @@ models/*.zip
 *.csv
 *.tsv
 *.jpg
+!/docs/overview-assets/dermoscopy.jpg
 *.jpeg
 *.png
+!/docs/model-overview.png
 *.bmp
 *.zip
 *.log

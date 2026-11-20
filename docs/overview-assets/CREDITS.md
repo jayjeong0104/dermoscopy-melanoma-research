@@ -1,0 +1,7 @@
+# Diagram credits
+
+- **Dermoscopy photograph.** *Superficial spreading melanoma in situ on dermoscopy*, by Juliana Casagrande Tavoloni Braga, Mariana Petaccia Macedo, Clovis Pinto, João Duprat, Maria Dirlei Begnami, Giovanni Pellacani and Gisele Gargantini Rezze (2013). The illustration was resized and JPEG-recompressed, and its metadata was removed. The branching outcomes illustrate the model's decision rule. [Original photograph](https://commons.wikimedia.org/wiki/File:Superficial_spreading_melanoma_in_situ_on_dermoscopy.jpg) · [Research paper](https://doi.org/10.1371/journal.pone.0081205) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **TensorFlow logo.** Official white horizontal logo on TensorFlow orange. TensorFlow, the TensorFlow logo and any related marks are trademarks of Google Inc. [Brand assets](https://www.tensorflow.org/extras/tensorflow-brand-assets.zip)
+- **File and flag icons.** Lucide `files`, `flag` and `flag-off`. [Original icons](https://github.com/lucide-icons/lucide/tree/main/icons) · [License and notices](lucide-LICENSE.txt)
+- **Scoring.** Counts are lesion-level findings for the natural-sampling reference in the November development study. The dermoscopy photograph is illustrative. [Study results](../../reports/contrast_development_20261108.json)
+- **Layout reference.** [System diagram in embedding_AZ](https://github.com/jayjeong0104/embedding_AZ#system-diagram).
