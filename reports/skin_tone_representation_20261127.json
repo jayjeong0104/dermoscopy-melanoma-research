@@ -1,0 +1,2375 @@
+{
+  "protocol_sha256": "e7b85b849482219952fad5fe00abec196a559c0abdd5229164544dd2b3b3b0a6",
+  "design_sha256": "542577646c9301f3836c469dbb82a176fb0e1885548ae52a1af8ed8168887de1",
+  "fixed_cutoff": 0.014498811,
+  "primary_seed": 20261126,
+  "order_repeat_seed": 20261127,
+  "sign_convention": "mixed minus lighter-only; negative FPR change means fewer false alarms",
+  "uncertainty": "Exploratory intervals condition on the selected lesions and fits; patient groups are unknown. Seeds reuse the same data. Bootstrap resamples lesions or matched pairs.",
+  "seeds": {
+    "20261126": {
+      "thresholds": {
+        "all": {
+          "light": {
+            "cutoff": 0.006862344685941935,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "7f90dfa6e138d6ce2d2df695ec912f44ab5967c7d2d650ebb9d6c762a69d4956",
+            "paired_training_schedule_sha256": "0f6b82c3bd67f70c462fcc73d9d2e0f7023b3fece53bf2bda0f5ff6e4dbe562e"
+          },
+          "mixed": {
+            "cutoff": 0.0033707597758620977,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "06434ae810c09df20decb60ed6b7367e52684ee097fce83e43642d85dba07aa2",
+            "paired_training_schedule_sha256": "0f6b82c3bd67f70c462fcc73d9d2e0f7023b3fece53bf2bda0f5ff6e4dbe562e"
+          }
+        },
+        "fold0": {
+          "light": {
+            "cutoff": 0.010711349546909332,
+            "calibration_fn": 2,
+            "checkpoint_sha256": "92489c37e367e0107097c1190cfccf8c252432e1aa183e7c111ec9ccf0e67356",
+            "paired_training_schedule_sha256": "d39579c91ef0aaf293ac2adf2a689b6880c0b9766896e5f398dc7b480814f848"
+          },
+          "mixed": {
+            "cutoff": 0.009031918831169605,
+            "calibration_fn": 3,
+            "checkpoint_sha256": "2461fb9eec30a2ca379c3d49bd2eef7b692349c2c5ab90b27b9d234cb2d0333d",
+            "paired_training_schedule_sha256": "d39579c91ef0aaf293ac2adf2a689b6880c0b9766896e5f398dc7b480814f848"
+          }
+        },
+        "fold1": {
+          "light": {
+            "cutoff": 0.009469502605497837,
+            "calibration_fn": 2,
+            "checkpoint_sha256": "090d628bb826446d78ec52149908223843b73a7f6ce074f5729f514d6ca81189",
+            "paired_training_schedule_sha256": "627239630c947e3d6a4b84528564a7af178e05b8fde0547f439265fe7c2e0734"
+          },
+          "mixed": {
+            "cutoff": 0.01366765983402729,
+            "calibration_fn": 3,
+            "checkpoint_sha256": "a5281e8a10a0714e045cf478ed4a4af73bd8fd271b72adf2d4a95ecd31959ffc",
+            "paired_training_schedule_sha256": "627239630c947e3d6a4b84528564a7af178e05b8fde0547f439265fe7c2e0734"
+          }
+        },
+        "fold2": {
+          "light": {
+            "cutoff": 0.013889530673623085,
+            "calibration_fn": 2,
+            "checkpoint_sha256": "eff1b679e2aee18e0039da1f94a58718d89e82692653fb7780f133f3aa5cd99c",
+            "paired_training_schedule_sha256": "ea1b6bc0510a0dbcb829f696b8a4c02162ffba4d5eea3f255ab12e6a4f740af0"
+          },
+          "mixed": {
+            "cutoff": 0.004936509300023317,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "f74f73a3aaeec56dc420333fc7d0b6a4b699f8a3c7f2c09feb20018afad1af97",
+            "paired_training_schedule_sha256": "ea1b6bc0510a0dbcb829f696b8a4c02162ffba4d5eea3f255ab12e6a4f740af0"
+          }
+        },
+        "fold3": {
+          "light": {
+            "cutoff": 0.006362061481922865,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "0c505deb8d5324cc5f6e7e646a7f2d05dc327be573ed9797856e7367596554a0",
+            "paired_training_schedule_sha256": "094a9cabb9a94993b8d3d6757d8ab7c71578934e6459670785e70b5ba334f5db"
+          },
+          "mixed": {
+            "cutoff": 0.005416836589574814,
+            "calibration_fn": 3,
+            "checkpoint_sha256": "0048a1350c43211fb9a861db662a496128bc9881a2a2a5c80ecfa254182600c1",
+            "paired_training_schedule_sha256": "094a9cabb9a94993b8d3d6757d8ab7c71578934e6459670785e70b5ba334f5db"
+          }
+        },
+        "fold4": {
+          "light": {
+            "cutoff": 0.007815595716238022,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "83c60e79240316622b4e5faf78de594419acff54bf3d2cc2d0130633192c2db0",
+            "paired_training_schedule_sha256": "0a09656340ef54d9072dab6e9ab815a4a5debc1043bfbac58d28fbb5478baea1"
+          },
+          "mixed": {
+            "cutoff": 0.01432336587458849,
+            "calibration_fn": 3,
+            "checkpoint_sha256": "244659d18ea7094ac7ac996856bf46b0bb7266130017c4ca31412fed285189f7",
+            "paired_training_schedule_sha256": "0a09656340ef54d9072dab6e9ab815a4a5debc1043bfbac58d28fbb5478baea1"
+          }
+        }
+      },
+      "development": {
+        "fixed": {
+          "all": {
+            "n": 2132,
+            "counts": {
+              "baseline": {
+                "fp": 756,
+                "fn": 1,
+                "tp": 144,
+                "tn": 1231,
+                "accuracy": 0.6449343339587242,
+                "fpr": 0.3804730749874182,
+                "sensitivity": 0.993103448275862
+              },
+              "light": {
+                "fp": 665,
+                "fn": 6,
+                "tp": 139,
+                "tn": 1322,
+                "accuracy": 0.6852720450281425,
+                "fpr": 0.334675390035229,
+                "sensitivity": 0.9586206896551724
+              },
+              "mixed": {
+                "fp": 644,
+                "fn": 5,
+                "tp": 140,
+                "tn": 1343,
+                "accuracy": 0.6955909943714822,
+                "fpr": 0.3241066935078007,
+                "sensitivity": 0.9655172413793104
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 1,
+                "new_false_alarms": 26,
+                "resolved_false_alarms": 47
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 4,
+                "recovered": 0,
+                "new_false_alarms": 9,
+                "resolved_false_alarms": 121
+              },
+              "light_vs_baseline": {
+                "new_misses": 5,
+                "recovered": 0,
+                "new_false_alarms": 13,
+                "resolved_false_alarms": 104
+              }
+            }
+          },
+          "BCN20000": {
+            "n": 358,
+            "counts": {
+              "baseline": {
+                "fp": 285,
+                "fn": 0,
+                "tp": 52,
+                "tn": 21,
+                "accuracy": 0.20391061452513967,
+                "fpr": 0.9313725490196079,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 257,
+                "fn": 0,
+                "tp": 52,
+                "tn": 49,
+                "accuracy": 0.28212290502793297,
+                "fpr": 0.8398692810457516,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 258,
+                "fn": 0,
+                "tp": 52,
+                "tn": 48,
+                "accuracy": 0.27932960893854747,
+                "fpr": 0.8431372549019608,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 7,
+                "resolved_false_alarms": 6
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 1,
+                "resolved_false_alarms": 28
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 28
+              }
+            }
+          },
+          "DERM12345": {
+            "n": 1027,
+            "counts": {
+              "baseline": {
+                "fp": 180,
+                "fn": 1,
+                "tp": 31,
+                "tn": 815,
+                "accuracy": 0.8237585199610516,
+                "fpr": 0.18090452261306533,
+                "sensitivity": 0.96875
+              },
+              "light": {
+                "fp": 133,
+                "fn": 4,
+                "tp": 28,
+                "tn": 862,
+                "accuracy": 0.866601752677702,
+                "fpr": 0.13366834170854272,
+                "sensitivity": 0.875
+              },
+              "mixed": {
+                "fp": 125,
+                "fn": 4,
+                "tp": 28,
+                "tn": 870,
+                "accuracy": 0.8743914313534566,
+                "fpr": 0.12562814070351758,
+                "sensitivity": 0.875
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 14,
+                "resolved_false_alarms": 22
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 3,
+                "recovered": 0,
+                "new_false_alarms": 6,
+                "resolved_false_alarms": 61
+              },
+              "light_vs_baseline": {
+                "new_misses": 3,
+                "recovered": 0,
+                "new_false_alarms": 7,
+                "resolved_false_alarms": 54
+              }
+            }
+          },
+          "HAM10000": {
+            "n": 747,
+            "counts": {
+              "baseline": {
+                "fp": 291,
+                "fn": 0,
+                "tp": 61,
+                "tn": 395,
+                "accuracy": 0.6104417670682731,
+                "fpr": 0.42419825072886297,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 275,
+                "fn": 2,
+                "tp": 59,
+                "tn": 411,
+                "accuracy": 0.6291834002677377,
+                "fpr": 0.4008746355685131,
+                "sensitivity": 0.9672131147540983
+              },
+              "mixed": {
+                "fp": 261,
+                "fn": 1,
+                "tp": 60,
+                "tn": 425,
+                "accuracy": 0.6492637215528781,
+                "fpr": 0.380466472303207,
+                "sensitivity": 0.9836065573770492
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 1,
+                "new_false_alarms": 5,
+                "resolved_false_alarms": 19
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 2,
+                "resolved_false_alarms": 32
+              },
+              "light_vs_baseline": {
+                "new_misses": 2,
+                "recovered": 0,
+                "new_false_alarms": 6,
+                "resolved_false_alarms": 22
+              }
+            }
+          }
+        },
+        "calibrated": {
+          "all": {
+            "n": 2132,
+            "counts": {
+              "baseline": {
+                "fp": 756,
+                "fn": 1,
+                "tp": 144,
+                "tn": 1231,
+                "accuracy": 0.6449343339587242,
+                "fpr": 0.3804730749874182,
+                "sensitivity": 0.993103448275862
+              },
+              "light": {
+                "fp": 761,
+                "fn": 2,
+                "tp": 143,
+                "tn": 1226,
+                "accuracy": 0.6421200750469043,
+                "fpr": 0.38298943130347257,
+                "sensitivity": 0.9862068965517241
+              },
+              "mixed": {
+                "fp": 845,
+                "fn": 2,
+                "tp": 143,
+                "tn": 1142,
+                "accuracy": 0.6027204502814258,
+                "fpr": 0.4252642174131857,
+                "sensitivity": 0.9862068965517241
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 1,
+                "new_false_alarms": 101,
+                "resolved_false_alarms": 17
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 112,
+                "resolved_false_alarms": 23
+              },
+              "light_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 53,
+                "resolved_false_alarms": 48
+              }
+            }
+          },
+          "BCN20000": {
+            "n": 358,
+            "counts": {
+              "baseline": {
+                "fp": 285,
+                "fn": 0,
+                "tp": 52,
+                "tn": 21,
+                "accuracy": 0.20391061452513967,
+                "fpr": 0.9313725490196079,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 283,
+                "fn": 0,
+                "tp": 52,
+                "tn": 23,
+                "accuracy": 0.20949720670391062,
+                "fpr": 0.9248366013071896,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 293,
+                "fn": 0,
+                "tp": 52,
+                "tn": 13,
+                "accuracy": 0.18156424581005587,
+                "fpr": 0.9575163398692811,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 11,
+                "resolved_false_alarms": 1
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 10,
+                "resolved_false_alarms": 2
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 5,
+                "resolved_false_alarms": 7
+              }
+            }
+          },
+          "DERM12345": {
+            "n": 1027,
+            "counts": {
+              "baseline": {
+                "fp": 180,
+                "fn": 1,
+                "tp": 31,
+                "tn": 815,
+                "accuracy": 0.8237585199610516,
+                "fpr": 0.18090452261306533,
+                "sensitivity": 0.96875
+              },
+              "light": {
+                "fp": 181,
+                "fn": 2,
+                "tp": 30,
+                "tn": 814,
+                "accuracy": 0.8218111002921129,
+                "fpr": 0.18190954773869347,
+                "sensitivity": 0.9375
+              },
+              "mixed": {
+                "fp": 244,
+                "fn": 1,
+                "tp": 31,
+                "tn": 751,
+                "accuracy": 0.7614410905550146,
+                "fpr": 0.24522613065326634,
+                "sensitivity": 0.96875
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 1,
+                "new_false_alarms": 73,
+                "resolved_false_alarms": 10
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 79,
+                "resolved_false_alarms": 15
+              },
+              "light_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 31,
+                "resolved_false_alarms": 30
+              }
+            }
+          },
+          "HAM10000": {
+            "n": 747,
+            "counts": {
+              "baseline": {
+                "fp": 291,
+                "fn": 0,
+                "tp": 61,
+                "tn": 395,
+                "accuracy": 0.6104417670682731,
+                "fpr": 0.42419825072886297,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 297,
+                "fn": 0,
+                "tp": 61,
+                "tn": 389,
+                "accuracy": 0.6024096385542169,
+                "fpr": 0.4329446064139942,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 308,
+                "fn": 1,
+                "tp": 60,
+                "tn": 378,
+                "accuracy": 0.5863453815261044,
+                "fpr": 0.4489795918367347,
+                "sensitivity": 0.9836065573770492
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 17,
+                "resolved_false_alarms": 6
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 23,
+                "resolved_false_alarms": 6
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 17,
+                "resolved_false_alarms": 11
+              }
+            }
+          }
+        }
+      },
+      "milk": {
+        "fixed": {
+          "all": {
+            "n": 4567,
+            "counts": {
+              "baseline": {
+                "fp": 2946,
+                "fn": 3,
+                "tp": 406,
+                "tn": 1212,
+                "accuracy": 0.35428070943726736,
+                "fpr": 0.7085137085137085,
+                "sensitivity": 0.9926650366748166
+              },
+              "light": {
+                "fp": 1895,
+                "fn": 15,
+                "tp": 394,
+                "tn": 2263,
+                "accuracy": 0.581782351653164,
+                "fpr": 0.45574795574795574,
+                "sensitivity": 0.9633251833740831
+              },
+              "mixed": {
+                "fp": 2039,
+                "fn": 18,
+                "tp": 391,
+                "tn": 2119,
+                "accuracy": 0.5495949200788264,
+                "fpr": 0.49037999037999036,
+                "sensitivity": 0.9559902200488998
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 7,
+                "recovered": 4,
+                "new_false_alarms": 294,
+                "resolved_false_alarms": 150
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 15,
+                "recovered": 0,
+                "new_false_alarms": 14,
+                "resolved_false_alarms": 921
+              },
+              "light_vs_baseline": {
+                "new_misses": 12,
+                "recovered": 0,
+                "new_false_alarms": 5,
+                "resolved_false_alarms": 1056
+              }
+            }
+          },
+          "darker": {
+            "n": 74,
+            "counts": {
+              "baseline": {
+                "fp": 55,
+                "fn": 0,
+                "tp": 15,
+                "tn": 4,
+                "accuracy": 0.25675675675675674,
+                "fpr": 0.9322033898305084,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 52,
+                "fn": 0,
+                "tp": 15,
+                "tn": 7,
+                "accuracy": 0.2972972972972973,
+                "fpr": 0.8813559322033898,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 44,
+                "fn": 0,
+                "tp": 15,
+                "tn": 15,
+                "accuracy": 0.40540540540540543,
+                "fpr": 0.7457627118644068,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 8
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 11
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 3
+              }
+            }
+          },
+          "middle": {
+            "n": 3217,
+            "counts": {
+              "baseline": {
+                "fp": 1976,
+                "fn": 3,
+                "tp": 285,
+                "tn": 953,
+                "accuracy": 0.3848305875038856,
+                "fpr": 0.6746329805394332,
+                "sensitivity": 0.9895833333333334
+              },
+              "light": {
+                "fp": 1246,
+                "fn": 10,
+                "tp": 278,
+                "tn": 1683,
+                "accuracy": 0.6095741373950886,
+                "fpr": 0.42540116080573576,
+                "sensitivity": 0.9652777777777778
+              },
+              "mixed": {
+                "fp": 1357,
+                "fn": 12,
+                "tp": 276,
+                "tn": 1572,
+                "accuracy": 0.5744482437053156,
+                "fpr": 0.46329805394332535,
+                "sensitivity": 0.9583333333333334
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 4,
+                "recovered": 2,
+                "new_false_alarms": 212,
+                "resolved_false_alarms": 101
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 9,
+                "recovered": 0,
+                "new_false_alarms": 7,
+                "resolved_false_alarms": 626
+              },
+              "light_vs_baseline": {
+                "new_misses": 7,
+                "recovered": 0,
+                "new_false_alarms": 4,
+                "resolved_false_alarms": 734
+              }
+            }
+          },
+          "lighter": {
+            "n": 1276,
+            "counts": {
+              "baseline": {
+                "fp": 915,
+                "fn": 0,
+                "tp": 106,
+                "tn": 255,
+                "accuracy": 0.2829153605015674,
+                "fpr": 0.782051282051282,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 597,
+                "fn": 5,
+                "tp": 101,
+                "tn": 573,
+                "accuracy": 0.5282131661442007,
+                "fpr": 0.5102564102564102,
+                "sensitivity": 0.9528301886792453
+              },
+              "mixed": {
+                "fp": 638,
+                "fn": 6,
+                "tp": 100,
+                "tn": 532,
+                "accuracy": 0.4952978056426332,
+                "fpr": 0.5452991452991452,
+                "sensitivity": 0.9433962264150944
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 3,
+                "recovered": 2,
+                "new_false_alarms": 82,
+                "resolved_false_alarms": 41
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 6,
+                "recovered": 0,
+                "new_false_alarms": 7,
+                "resolved_false_alarms": 284
+              },
+              "light_vs_baseline": {
+                "new_misses": 5,
+                "recovered": 0,
+                "new_false_alarms": 1,
+                "resolved_false_alarms": 319
+              }
+            }
+          },
+          "matched_light": {
+            "n": 74,
+            "counts": {
+              "baseline": {
+                "fp": 54,
+                "fn": 0,
+                "tp": 15,
+                "tn": 5,
+                "accuracy": 0.2702702702702703,
+                "fpr": 0.9152542372881356,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 42,
+                "fn": 0,
+                "tp": 15,
+                "tn": 17,
+                "accuracy": 0.43243243243243246,
+                "fpr": 0.711864406779661,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 45,
+                "fn": 1,
+                "tp": 14,
+                "tn": 14,
+                "accuracy": 0.3783783783783784,
+                "fpr": 0.7627118644067796,
+                "sensitivity": 0.9333333333333333
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 7,
+                "resolved_false_alarms": 4
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 9
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 12
+              }
+            }
+          },
+          "remaining_lighter": {
+            "n": 1202,
+            "counts": {
+              "baseline": {
+                "fp": 861,
+                "fn": 0,
+                "tp": 91,
+                "tn": 250,
+                "accuracy": 0.28369384359401,
+                "fpr": 0.774977497749775,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 555,
+                "fn": 5,
+                "tp": 86,
+                "tn": 556,
+                "accuracy": 0.5341098169717138,
+                "fpr": 0.49954995499549953,
+                "sensitivity": 0.945054945054945
+              },
+              "mixed": {
+                "fp": 593,
+                "fn": 5,
+                "tp": 86,
+                "tn": 518,
+                "accuracy": 0.502495840266223,
+                "fpr": 0.5337533753375338,
+                "sensitivity": 0.945054945054945
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 2,
+                "recovered": 2,
+                "new_false_alarms": 75,
+                "resolved_false_alarms": 37
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 5,
+                "recovered": 0,
+                "new_false_alarms": 7,
+                "resolved_false_alarms": 275
+              },
+              "light_vs_baseline": {
+                "new_misses": 5,
+                "recovered": 0,
+                "new_false_alarms": 1,
+                "resolved_false_alarms": 307
+              }
+            }
+          },
+          "dark_specificity": {
+            "dark_negative_n": 59,
+            "incident_false_alarms": 0,
+            "resolved_false_alarms": 8,
+            "dark_fpr_change": -0.13559322033898305,
+            "dark_change_ci95_conservative_exact": [
+              -0.26674326295191453,
+              -0.008316152133666845
+            ],
+            "dark_change_ci95_bootstrap": [
+              -0.22033898305084745,
+              -0.05084745762711865
+            ],
+            "two_sided_exact_mcnemar_p": 0.0078125,
+            "matched_lighter_fpr_change": 0.05084745762711865,
+            "dark_minus_matched_lighter_change": -0.1864406779661017,
+            "dark_minus_matched_lighter_ci95_paired_bootstrap": [
+              -0.3220338983050847,
+              -0.05084745762711865
+            ]
+          }
+        },
+        "calibrated": {
+          "all": {
+            "n": 4567,
+            "counts": {
+              "baseline": {
+                "fp": 2946,
+                "fn": 3,
+                "tp": 406,
+                "tn": 1212,
+                "accuracy": 0.35428070943726736,
+                "fpr": 0.7085137085137085,
+                "sensitivity": 0.9926650366748166
+              },
+              "light": {
+                "fp": 2202,
+                "fn": 10,
+                "tp": 399,
+                "tn": 1956,
+                "accuracy": 0.5156557915480622,
+                "fpr": 0.5295815295815296,
+                "sensitivity": 0.9755501222493888
+              },
+              "mixed": {
+                "fp": 2404,
+                "fn": 9,
+                "tp": 400,
+                "tn": 1754,
+                "accuracy": 0.4716444055178454,
+                "fpr": 0.5781625781625782,
+                "sensitivity": 0.9779951100244498
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 4,
+                "recovered": 5,
+                "new_false_alarms": 351,
+                "resolved_false_alarms": 149
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 6,
+                "recovered": 0,
+                "new_false_alarms": 37,
+                "resolved_false_alarms": 579
+              },
+              "light_vs_baseline": {
+                "new_misses": 7,
+                "recovered": 0,
+                "new_false_alarms": 13,
+                "resolved_false_alarms": 757
+              }
+            }
+          },
+          "darker": {
+            "n": 74,
+            "counts": {
+              "baseline": {
+                "fp": 55,
+                "fn": 0,
+                "tp": 15,
+                "tn": 4,
+                "accuracy": 0.25675675675675674,
+                "fpr": 0.9322033898305084,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 53,
+                "fn": 0,
+                "tp": 15,
+                "tn": 6,
+                "accuracy": 0.28378378378378377,
+                "fpr": 0.8983050847457628,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 48,
+                "fn": 0,
+                "tp": 15,
+                "tn": 11,
+                "accuracy": 0.35135135135135137,
+                "fpr": 0.8135593220338984,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 5
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 7
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 2
+              }
+            }
+          },
+          "middle": {
+            "n": 3217,
+            "counts": {
+              "baseline": {
+                "fp": 1976,
+                "fn": 3,
+                "tp": 285,
+                "tn": 953,
+                "accuracy": 0.3848305875038856,
+                "fpr": 0.6746329805394332,
+                "sensitivity": 0.9895833333333334
+              },
+              "light": {
+                "fp": 1468,
+                "fn": 7,
+                "tp": 281,
+                "tn": 1461,
+                "accuracy": 0.541498290332608,
+                "fpr": 0.5011949470809149,
+                "sensitivity": 0.9756944444444444
+              },
+              "mixed": {
+                "fp": 1613,
+                "fn": 9,
+                "tp": 279,
+                "tn": 1316,
+                "accuracy": 0.49580354367423063,
+                "fpr": 0.5506998975759645,
+                "sensitivity": 0.96875
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 4,
+                "recovered": 2,
+                "new_false_alarms": 245,
+                "resolved_false_alarms": 100
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 6,
+                "recovered": 0,
+                "new_false_alarms": 27,
+                "resolved_false_alarms": 390
+              },
+              "light_vs_baseline": {
+                "new_misses": 4,
+                "recovered": 0,
+                "new_false_alarms": 10,
+                "resolved_false_alarms": 518
+              }
+            }
+          },
+          "lighter": {
+            "n": 1276,
+            "counts": {
+              "baseline": {
+                "fp": 915,
+                "fn": 0,
+                "tp": 106,
+                "tn": 255,
+                "accuracy": 0.2829153605015674,
+                "fpr": 0.782051282051282,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 681,
+                "fn": 3,
+                "tp": 103,
+                "tn": 489,
+                "accuracy": 0.46394984326018807,
+                "fpr": 0.5820512820512821,
+                "sensitivity": 0.9716981132075472
+              },
+              "mixed": {
+                "fp": 743,
+                "fn": 0,
+                "tp": 106,
+                "tn": 427,
+                "accuracy": 0.4177115987460815,
+                "fpr": 0.635042735042735,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 3,
+                "new_false_alarms": 106,
+                "resolved_false_alarms": 44
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 10,
+                "resolved_false_alarms": 182
+              },
+              "light_vs_baseline": {
+                "new_misses": 3,
+                "recovered": 0,
+                "new_false_alarms": 3,
+                "resolved_false_alarms": 237
+              }
+            }
+          },
+          "matched_light": {
+            "n": 74,
+            "counts": {
+              "baseline": {
+                "fp": 54,
+                "fn": 0,
+                "tp": 15,
+                "tn": 5,
+                "accuracy": 0.2702702702702703,
+                "fpr": 0.9152542372881356,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 49,
+                "fn": 0,
+                "tp": 15,
+                "tn": 10,
+                "accuracy": 0.33783783783783783,
+                "fpr": 0.8305084745762712,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 50,
+                "fn": 0,
+                "tp": 15,
+                "tn": 9,
+                "accuracy": 0.32432432432432434,
+                "fpr": 0.847457627118644,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 4,
+                "resolved_false_alarms": 3
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 4
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 5
+              }
+            }
+          },
+          "remaining_lighter": {
+            "n": 1202,
+            "counts": {
+              "baseline": {
+                "fp": 861,
+                "fn": 0,
+                "tp": 91,
+                "tn": 250,
+                "accuracy": 0.28369384359401,
+                "fpr": 0.774977497749775,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 632,
+                "fn": 3,
+                "tp": 88,
+                "tn": 479,
+                "accuracy": 0.4717138103161398,
+                "fpr": 0.5688568856885688,
+                "sensitivity": 0.967032967032967
+              },
+              "mixed": {
+                "fp": 693,
+                "fn": 0,
+                "tp": 91,
+                "tn": 418,
+                "accuracy": 0.42346089850249585,
+                "fpr": 0.6237623762376238,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 3,
+                "new_false_alarms": 102,
+                "resolved_false_alarms": 41
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 10,
+                "resolved_false_alarms": 178
+              },
+              "light_vs_baseline": {
+                "new_misses": 3,
+                "recovered": 0,
+                "new_false_alarms": 3,
+                "resolved_false_alarms": 232
+              }
+            }
+          },
+          "dark_specificity": {
+            "dark_negative_n": 59,
+            "incident_false_alarms": 0,
+            "resolved_false_alarms": 5,
+            "dark_fpr_change": -0.0847457627118644,
+            "dark_change_ci95_conservative_exact": [
+              -0.20246128539675817,
+              0.0339014928649811
+            ],
+            "dark_change_ci95_bootstrap": [
+              -0.15296610169491487,
+              -0.01694915254237288
+            ],
+            "two_sided_exact_mcnemar_p": 0.0625,
+            "matched_lighter_fpr_change": 0.01694915254237288,
+            "dark_minus_matched_lighter_change": -0.1016949152542373,
+            "dark_minus_matched_lighter_ci95_paired_bootstrap": [
+              -0.2033898305084746,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "20261127": {
+      "thresholds": {
+        "all": {
+          "light": {
+            "cutoff": 0.010206501930952072,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "ffc6d9eed7e98e283b8dd80798bca68891e56890d1f7b5aac2bf2b588e3d5733",
+            "paired_training_schedule_sha256": "3b58eb390667d5b02894b47411455e290e2cbd1622eb0a3a5bc2f96436e3e4c2"
+          },
+          "mixed": {
+            "cutoff": 0.003063145326450467,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "e9d4e4f9973015bcae33f7128d2f4775d3b07587a2622ef4ca7ad8cfdcf46899",
+            "paired_training_schedule_sha256": "3b58eb390667d5b02894b47411455e290e2cbd1622eb0a3a5bc2f96436e3e4c2"
+          }
+        },
+        "fold0": {
+          "light": {
+            "cutoff": 0.013610417023301125,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "fe56abe83c76a7489f6284b9d2557341c96b440c77ba438036affcc5f0ab0edb",
+            "paired_training_schedule_sha256": "c287aca3ca9401e9da71f9bc6367398d513502c4a1d93d9a12629de5a1dddd56"
+          },
+          "mixed": {
+            "cutoff": 0.005208954215049744,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "603da4a89c947e77e3dd846fc744d5e5008e75f0a2799931880d379c159ddd4f",
+            "paired_training_schedule_sha256": "c287aca3ca9401e9da71f9bc6367398d513502c4a1d93d9a12629de5a1dddd56"
+          }
+        },
+        "fold1": {
+          "light": {
+            "cutoff": 0.0071917083114385605,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "0e49663be098e120b1690cac65238e446ea057af662a6c938524033b0c95bc9b",
+            "paired_training_schedule_sha256": "b76e50cc5cea773bd356651b1a3048c69f742acf50c3b88e7fbb6a2654f42d7c"
+          },
+          "mixed": {
+            "cutoff": 0.004786387085914612,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "d326fddfa85092b2606fea61f78f4de16db8dc64b408eae0298ba3943a732ab4",
+            "paired_training_schedule_sha256": "b76e50cc5cea773bd356651b1a3048c69f742acf50c3b88e7fbb6a2654f42d7c"
+          }
+        },
+        "fold2": {
+          "light": {
+            "cutoff": 0.005191996693611145,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "3c1acfd24000be90560a3c9fa7462e63b522cca86b1224a19023929064387b82",
+            "paired_training_schedule_sha256": "a76b4dd166d9bcd3c5fad2a801063c80509d806728a77dd21ec6612a778cd93c"
+          },
+          "mixed": {
+            "cutoff": 0.003044656477868557,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "06a4185bd1eb6f1083900e0b0d9152feda38c5abe6039ac563fa5824e43ed593",
+            "paired_training_schedule_sha256": "a76b4dd166d9bcd3c5fad2a801063c80509d806728a77dd21ec6612a778cd93c"
+          }
+        },
+        "fold3": {
+          "light": {
+            "cutoff": 0.008594325743615627,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "5b087d1bc90280e493fb79f7b9347a9671151ec5c5b92164f15505f942b83914",
+            "paired_training_schedule_sha256": "25422e8c4365eb24e07dd04b712598d387c4c9063f7f6c15aa1227dbcd08251d"
+          },
+          "mixed": {
+            "cutoff": 0.004843885079026222,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "b79ce20b27586b8add2d60140176d41561a16baf05d1fea2ff200c61ee832655",
+            "paired_training_schedule_sha256": "25422e8c4365eb24e07dd04b712598d387c4c9063f7f6c15aa1227dbcd08251d"
+          }
+        },
+        "fold4": {
+          "light": {
+            "cutoff": 0.005234953947365284,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "bbf38ae223c3f54712867355d5b6ff351dd874b204d3ed7b2231c3b5780df7fa",
+            "paired_training_schedule_sha256": "3574a9b2085a03f6cfcc17b8185049112041a0be0a5ccb51e6dce8dc81a58e28"
+          },
+          "mixed": {
+            "cutoff": 0.005263489205390215,
+            "calibration_fn": 1,
+            "checkpoint_sha256": "c0e09d4290def69466d7d7505c95d06fe81979b3faa4650c20361660ff3842b4",
+            "paired_training_schedule_sha256": "3574a9b2085a03f6cfcc17b8185049112041a0be0a5ccb51e6dce8dc81a58e28"
+          }
+        }
+      },
+      "development": {
+        "fixed": {
+          "all": {
+            "n": 2132,
+            "counts": {
+              "baseline": {
+                "fp": 756,
+                "fn": 1,
+                "tp": 144,
+                "tn": 1231,
+                "accuracy": 0.6449343339587242,
+                "fpr": 0.3804730749874182,
+                "sensitivity": 0.993103448275862
+              },
+              "light": {
+                "fp": 811,
+                "fn": 2,
+                "tp": 143,
+                "tn": 1176,
+                "accuracy": 0.6186679174484052,
+                "fpr": 0.4081529944640161,
+                "sensitivity": 0.9862068965517241
+              },
+              "mixed": {
+                "fp": 865,
+                "fn": 2,
+                "tp": 143,
+                "tn": 1122,
+                "accuracy": 0.5933395872420263,
+                "fpr": 0.4353296426774031,
+                "sensitivity": 0.9862068965517241
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 1,
+                "new_false_alarms": 91,
+                "resolved_false_alarms": 37
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 154,
+                "resolved_false_alarms": 45
+              },
+              "light_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 89,
+                "resolved_false_alarms": 34
+              }
+            }
+          },
+          "BCN20000": {
+            "n": 358,
+            "counts": {
+              "baseline": {
+                "fp": 285,
+                "fn": 0,
+                "tp": 52,
+                "tn": 21,
+                "accuracy": 0.20391061452513967,
+                "fpr": 0.9313725490196079,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 276,
+                "fn": 0,
+                "tp": 52,
+                "tn": 30,
+                "accuracy": 0.22905027932960895,
+                "fpr": 0.9019607843137255,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 265,
+                "fn": 0,
+                "tp": 52,
+                "tn": 41,
+                "accuracy": 0.25977653631284914,
+                "fpr": 0.8660130718954249,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 1,
+                "resolved_false_alarms": 12
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 20
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 1,
+                "resolved_false_alarms": 10
+              }
+            }
+          },
+          "DERM12345": {
+            "n": 1027,
+            "counts": {
+              "baseline": {
+                "fp": 180,
+                "fn": 1,
+                "tp": 31,
+                "tn": 815,
+                "accuracy": 0.8237585199610516,
+                "fpr": 0.18090452261306533,
+                "sensitivity": 0.96875
+              },
+              "light": {
+                "fp": 216,
+                "fn": 2,
+                "tp": 30,
+                "tn": 779,
+                "accuracy": 0.7877312560856865,
+                "fpr": 0.21708542713567838,
+                "sensitivity": 0.9375
+              },
+              "mixed": {
+                "fp": 256,
+                "fn": 1,
+                "tp": 31,
+                "tn": 739,
+                "accuracy": 0.7497565725413826,
+                "fpr": 0.25728643216080405,
+                "sensitivity": 0.96875
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 1,
+                "new_false_alarms": 53,
+                "resolved_false_alarms": 13
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 91,
+                "resolved_false_alarms": 15
+              },
+              "light_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 55,
+                "resolved_false_alarms": 19
+              }
+            }
+          },
+          "HAM10000": {
+            "n": 747,
+            "counts": {
+              "baseline": {
+                "fp": 291,
+                "fn": 0,
+                "tp": 61,
+                "tn": 395,
+                "accuracy": 0.6104417670682731,
+                "fpr": 0.42419825072886297,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 319,
+                "fn": 0,
+                "tp": 61,
+                "tn": 367,
+                "accuracy": 0.5729585006693441,
+                "fpr": 0.4650145772594752,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 344,
+                "fn": 1,
+                "tp": 60,
+                "tn": 342,
+                "accuracy": 0.5381526104417671,
+                "fpr": 0.5014577259475219,
+                "sensitivity": 0.9836065573770492
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 37,
+                "resolved_false_alarms": 12
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 63,
+                "resolved_false_alarms": 10
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 33,
+                "resolved_false_alarms": 5
+              }
+            }
+          }
+        },
+        "calibrated": {
+          "all": {
+            "n": 2132,
+            "counts": {
+              "baseline": {
+                "fp": 756,
+                "fn": 1,
+                "tp": 144,
+                "tn": 1231,
+                "accuracy": 0.6449343339587242,
+                "fpr": 0.3804730749874182,
+                "sensitivity": 0.993103448275862
+              },
+              "light": {
+                "fp": 874,
+                "fn": 1,
+                "tp": 144,
+                "tn": 1113,
+                "accuracy": 0.5895872420262664,
+                "fpr": 0.439859084046301,
+                "sensitivity": 0.993103448275862
+              },
+              "mixed": {
+                "fp": 1198,
+                "fn": 1,
+                "tp": 144,
+                "tn": 789,
+                "accuracy": 0.4376172607879925,
+                "fpr": 0.602918973326623,
+                "sensitivity": 0.993103448275862
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 329,
+                "resolved_false_alarms": 5
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 446,
+                "resolved_false_alarms": 4
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 129,
+                "resolved_false_alarms": 11
+              }
+            }
+          },
+          "BCN20000": {
+            "n": 358,
+            "counts": {
+              "baseline": {
+                "fp": 285,
+                "fn": 0,
+                "tp": 52,
+                "tn": 21,
+                "accuracy": 0.20391061452513967,
+                "fpr": 0.9313725490196079,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 285,
+                "fn": 0,
+                "tp": 52,
+                "tn": 21,
+                "accuracy": 0.20391061452513967,
+                "fpr": 0.9313725490196079,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 297,
+                "fn": 0,
+                "tp": 52,
+                "tn": 9,
+                "accuracy": 0.17039106145251395,
+                "fpr": 0.9705882352941176,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 12,
+                "resolved_false_alarms": 0
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 12,
+                "resolved_false_alarms": 0
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 1,
+                "resolved_false_alarms": 1
+              }
+            }
+          },
+          "DERM12345": {
+            "n": 1027,
+            "counts": {
+              "baseline": {
+                "fp": 180,
+                "fn": 1,
+                "tp": 31,
+                "tn": 815,
+                "accuracy": 0.8237585199610516,
+                "fpr": 0.18090452261306533,
+                "sensitivity": 0.96875
+              },
+              "light": {
+                "fp": 251,
+                "fn": 1,
+                "tp": 31,
+                "tn": 744,
+                "accuracy": 0.7546251217137293,
+                "fpr": 0.2522613065326633,
+                "sensitivity": 0.96875
+              },
+              "mixed": {
+                "fp": 453,
+                "fn": 1,
+                "tp": 31,
+                "tn": 542,
+                "accuracy": 0.557935735150925,
+                "fpr": 0.4552763819095477,
+                "sensitivity": 0.96875
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 206,
+                "resolved_false_alarms": 4
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 276,
+                "resolved_false_alarms": 3
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 79,
+                "resolved_false_alarms": 8
+              }
+            }
+          },
+          "HAM10000": {
+            "n": 747,
+            "counts": {
+              "baseline": {
+                "fp": 291,
+                "fn": 0,
+                "tp": 61,
+                "tn": 395,
+                "accuracy": 0.6104417670682731,
+                "fpr": 0.42419825072886297,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 338,
+                "fn": 0,
+                "tp": 61,
+                "tn": 348,
+                "accuracy": 0.5475234270414994,
+                "fpr": 0.49271137026239065,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 448,
+                "fn": 0,
+                "tp": 61,
+                "tn": 238,
+                "accuracy": 0.4002677376171352,
+                "fpr": 0.6530612244897959,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 111,
+                "resolved_false_alarms": 1
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 158,
+                "resolved_false_alarms": 1
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 49,
+                "resolved_false_alarms": 2
+              }
+            }
+          }
+        }
+      },
+      "milk": {
+        "fixed": {
+          "all": {
+            "n": 4567,
+            "counts": {
+              "baseline": {
+                "fp": 2946,
+                "fn": 3,
+                "tp": 406,
+                "tn": 1212,
+                "accuracy": 0.35428070943726736,
+                "fpr": 0.7085137085137085,
+                "sensitivity": 0.9926650366748166
+              },
+              "light": {
+                "fp": 2149,
+                "fn": 9,
+                "tp": 400,
+                "tn": 2009,
+                "accuracy": 0.5274797460039413,
+                "fpr": 0.5168350168350169,
+                "sensitivity": 0.9779951100244498
+              },
+              "mixed": {
+                "fp": 2019,
+                "fn": 11,
+                "tp": 398,
+                "tn": 2139,
+                "accuracy": 0.555506897306766,
+                "fpr": 0.4855699855699856,
+                "sensitivity": 0.9731051344743277
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 6,
+                "recovered": 4,
+                "new_false_alarms": 169,
+                "resolved_false_alarms": 299
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 8,
+                "recovered": 0,
+                "new_false_alarms": 18,
+                "resolved_false_alarms": 945
+              },
+              "light_vs_baseline": {
+                "new_misses": 6,
+                "recovered": 0,
+                "new_false_alarms": 15,
+                "resolved_false_alarms": 812
+              }
+            }
+          },
+          "darker": {
+            "n": 74,
+            "counts": {
+              "baseline": {
+                "fp": 55,
+                "fn": 0,
+                "tp": 15,
+                "tn": 4,
+                "accuracy": 0.25675675675675674,
+                "fpr": 0.9322033898305084,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 51,
+                "fn": 0,
+                "tp": 15,
+                "tn": 8,
+                "accuracy": 0.3108108108108108,
+                "fpr": 0.864406779661017,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 48,
+                "fn": 0,
+                "tp": 15,
+                "tn": 11,
+                "accuracy": 0.35135135135135137,
+                "fpr": 0.8135593220338984,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 3
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 7
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 4
+              }
+            }
+          },
+          "middle": {
+            "n": 3217,
+            "counts": {
+              "baseline": {
+                "fp": 1976,
+                "fn": 3,
+                "tp": 285,
+                "tn": 953,
+                "accuracy": 0.3848305875038856,
+                "fpr": 0.6746329805394332,
+                "sensitivity": 0.9895833333333334
+              },
+              "light": {
+                "fp": 1428,
+                "fn": 6,
+                "tp": 282,
+                "tn": 1501,
+                "accuracy": 0.5542430836182779,
+                "fpr": 0.48753840901331513,
+                "sensitivity": 0.9791666666666666
+              },
+              "mixed": {
+                "fp": 1356,
+                "fn": 9,
+                "tp": 279,
+                "tn": 1573,
+                "accuracy": 0.5756916381722101,
+                "fpr": 0.4629566404916354,
+                "sensitivity": 0.96875
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 4,
+                "recovered": 1,
+                "new_false_alarms": 135,
+                "resolved_false_alarms": 207
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 6,
+                "recovered": 0,
+                "new_false_alarms": 15,
+                "resolved_false_alarms": 635
+              },
+              "light_vs_baseline": {
+                "new_misses": 3,
+                "recovered": 0,
+                "new_false_alarms": 10,
+                "resolved_false_alarms": 558
+              }
+            }
+          },
+          "lighter": {
+            "n": 1276,
+            "counts": {
+              "baseline": {
+                "fp": 915,
+                "fn": 0,
+                "tp": 106,
+                "tn": 255,
+                "accuracy": 0.2829153605015674,
+                "fpr": 0.782051282051282,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 670,
+                "fn": 3,
+                "tp": 103,
+                "tn": 500,
+                "accuracy": 0.4725705329153605,
+                "fpr": 0.5726495726495726,
+                "sensitivity": 0.9716981132075472
+              },
+              "mixed": {
+                "fp": 615,
+                "fn": 2,
+                "tp": 104,
+                "tn": 555,
+                "accuracy": 0.5164576802507836,
+                "fpr": 0.5256410256410257,
+                "sensitivity": 0.9811320754716981
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 2,
+                "recovered": 3,
+                "new_false_alarms": 34,
+                "resolved_false_alarms": 89
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 2,
+                "recovered": 0,
+                "new_false_alarms": 3,
+                "resolved_false_alarms": 303
+              },
+              "light_vs_baseline": {
+                "new_misses": 3,
+                "recovered": 0,
+                "new_false_alarms": 5,
+                "resolved_false_alarms": 250
+              }
+            }
+          },
+          "matched_light": {
+            "n": 74,
+            "counts": {
+              "baseline": {
+                "fp": 54,
+                "fn": 0,
+                "tp": 15,
+                "tn": 5,
+                "accuracy": 0.2702702702702703,
+                "fpr": 0.9152542372881356,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 47,
+                "fn": 0,
+                "tp": 15,
+                "tn": 12,
+                "accuracy": 0.36486486486486486,
+                "fpr": 0.7966101694915254,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 39,
+                "fn": 1,
+                "tp": 14,
+                "tn": 20,
+                "accuracy": 0.4594594594594595,
+                "fpr": 0.6610169491525424,
+                "sensitivity": 0.9333333333333333
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 1,
+                "resolved_false_alarms": 9
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 15
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 7
+              }
+            }
+          },
+          "remaining_lighter": {
+            "n": 1202,
+            "counts": {
+              "baseline": {
+                "fp": 861,
+                "fn": 0,
+                "tp": 91,
+                "tn": 250,
+                "accuracy": 0.28369384359401,
+                "fpr": 0.774977497749775,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 623,
+                "fn": 3,
+                "tp": 88,
+                "tn": 488,
+                "accuracy": 0.47920133111480867,
+                "fpr": 0.5607560756075608,
+                "sensitivity": 0.967032967032967
+              },
+              "mixed": {
+                "fp": 576,
+                "fn": 1,
+                "tp": 90,
+                "tn": 535,
+                "accuracy": 0.5199667221297837,
+                "fpr": 0.5184518451845185,
+                "sensitivity": 0.989010989010989
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 3,
+                "new_false_alarms": 33,
+                "resolved_false_alarms": 80
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 3,
+                "resolved_false_alarms": 288
+              },
+              "light_vs_baseline": {
+                "new_misses": 3,
+                "recovered": 0,
+                "new_false_alarms": 5,
+                "resolved_false_alarms": 243
+              }
+            }
+          },
+          "dark_specificity": {
+            "dark_negative_n": 59,
+            "incident_false_alarms": 0,
+            "resolved_false_alarms": 3,
+            "dark_fpr_change": -0.05084745762711865,
+            "dark_change_ci95_conservative_exact": [
+              -0.15588991108150468,
+              0.08353222402662455
+            ],
+            "dark_change_ci95_bootstrap": [
+              -0.11864406779661017,
+              0.0
+            ],
+            "two_sided_exact_mcnemar_p": 0.25,
+            "matched_lighter_fpr_change": -0.13559322033898305,
+            "dark_minus_matched_lighter_change": 0.0847457627118644,
+            "dark_minus_matched_lighter_ci95_paired_bootstrap": [
+              -0.03389830508474576,
+              0.2033898305084746
+            ]
+          }
+        },
+        "calibrated": {
+          "all": {
+            "n": 4567,
+            "counts": {
+              "baseline": {
+                "fp": 2946,
+                "fn": 3,
+                "tp": 406,
+                "tn": 1212,
+                "accuracy": 0.35428070943726736,
+                "fpr": 0.7085137085137085,
+                "sensitivity": 0.9926650366748166
+              },
+              "light": {
+                "fp": 2658,
+                "fn": 3,
+                "tp": 406,
+                "tn": 1500,
+                "accuracy": 0.41734179986862274,
+                "fpr": 0.6392496392496393,
+                "sensitivity": 0.9926650366748166
+              },
+              "mixed": {
+                "fp": 2886,
+                "fn": 5,
+                "tp": 404,
+                "tn": 1272,
+                "accuracy": 0.36698051237135976,
+                "fpr": 0.6940836940836941,
+                "sensitivity": 0.9877750611246944
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 2,
+                "recovered": 0,
+                "new_false_alarms": 345,
+                "resolved_false_alarms": 117
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 3,
+                "recovered": 1,
+                "new_false_alarms": 194,
+                "resolved_false_alarms": 254
+              },
+              "light_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 1,
+                "new_false_alarms": 73,
+                "resolved_false_alarms": 361
+              }
+            }
+          },
+          "darker": {
+            "n": 74,
+            "counts": {
+              "baseline": {
+                "fp": 55,
+                "fn": 0,
+                "tp": 15,
+                "tn": 4,
+                "accuracy": 0.25675675675675674,
+                "fpr": 0.9322033898305084,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 54,
+                "fn": 0,
+                "tp": 15,
+                "tn": 5,
+                "accuracy": 0.2702702702702703,
+                "fpr": 0.9152542372881356,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 53,
+                "fn": 0,
+                "tp": 15,
+                "tn": 6,
+                "accuracy": 0.28378378378378377,
+                "fpr": 0.8983050847457628,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 1
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 2
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 1
+              }
+            }
+          },
+          "middle": {
+            "n": 3217,
+            "counts": {
+              "baseline": {
+                "fp": 1976,
+                "fn": 3,
+                "tp": 285,
+                "tn": 953,
+                "accuracy": 0.3848305875038856,
+                "fpr": 0.6746329805394332,
+                "sensitivity": 0.9895833333333334
+              },
+              "light": {
+                "fp": 1783,
+                "fn": 3,
+                "tp": 285,
+                "tn": 1146,
+                "accuracy": 0.44482437053155116,
+                "fpr": 0.6087401843632639,
+                "sensitivity": 0.9895833333333334
+              },
+              "mixed": {
+                "fp": 1977,
+                "fn": 4,
+                "tp": 284,
+                "tn": 952,
+                "accuracy": 0.3842088902704383,
+                "fpr": 0.6749743939911232,
+                "sensitivity": 0.9861111111111112
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 267,
+                "resolved_false_alarms": 73
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 2,
+                "recovered": 1,
+                "new_false_alarms": 163,
+                "resolved_false_alarms": 162
+              },
+              "light_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 1,
+                "new_false_alarms": 54,
+                "resolved_false_alarms": 247
+              }
+            }
+          },
+          "lighter": {
+            "n": 1276,
+            "counts": {
+              "baseline": {
+                "fp": 915,
+                "fn": 0,
+                "tp": 106,
+                "tn": 255,
+                "accuracy": 0.2829153605015674,
+                "fpr": 0.782051282051282,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 821,
+                "fn": 0,
+                "tp": 106,
+                "tn": 349,
+                "accuracy": 0.3565830721003135,
+                "fpr": 0.7017094017094017,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 856,
+                "fn": 1,
+                "tp": 105,
+                "tn": 314,
+                "accuracy": 0.3283699059561129,
+                "fpr": 0.7316239316239316,
+                "sensitivity": 0.9905660377358491
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 78,
+                "resolved_false_alarms": 43
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 31,
+                "resolved_false_alarms": 90
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 19,
+                "resolved_false_alarms": 113
+              }
+            }
+          },
+          "matched_light": {
+            "n": 74,
+            "counts": {
+              "baseline": {
+                "fp": 54,
+                "fn": 0,
+                "tp": 15,
+                "tn": 5,
+                "accuracy": 0.2702702702702703,
+                "fpr": 0.9152542372881356,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 53,
+                "fn": 0,
+                "tp": 15,
+                "tn": 6,
+                "accuracy": 0.28378378378378377,
+                "fpr": 0.8983050847457628,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 54,
+                "fn": 1,
+                "tp": 14,
+                "tn": 5,
+                "accuracy": 0.25675675675675674,
+                "fpr": 0.9152542372881356,
+                "sensitivity": 0.9333333333333333
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 2,
+                "resolved_false_alarms": 1
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 1,
+                "recovered": 0,
+                "new_false_alarms": 1,
+                "resolved_false_alarms": 1
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 0,
+                "resolved_false_alarms": 1
+              }
+            }
+          },
+          "remaining_lighter": {
+            "n": 1202,
+            "counts": {
+              "baseline": {
+                "fp": 861,
+                "fn": 0,
+                "tp": 91,
+                "tn": 250,
+                "accuracy": 0.28369384359401,
+                "fpr": 0.774977497749775,
+                "sensitivity": 1.0
+              },
+              "light": {
+                "fp": 768,
+                "fn": 0,
+                "tp": 91,
+                "tn": 343,
+                "accuracy": 0.3610648918469218,
+                "fpr": 0.6912691269126913,
+                "sensitivity": 1.0
+              },
+              "mixed": {
+                "fp": 802,
+                "fn": 0,
+                "tp": 91,
+                "tn": 309,
+                "accuracy": 0.33277870216306155,
+                "fpr": 0.7218721872187218,
+                "sensitivity": 1.0
+              }
+            },
+            "paired": {
+              "mixed_vs_light": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 76,
+                "resolved_false_alarms": 42
+              },
+              "mixed_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 30,
+                "resolved_false_alarms": 89
+              },
+              "light_vs_baseline": {
+                "new_misses": 0,
+                "recovered": 0,
+                "new_false_alarms": 19,
+                "resolved_false_alarms": 112
+              }
+            }
+          },
+          "dark_specificity": {
+            "dark_negative_n": 59,
+            "incident_false_alarms": 0,
+            "resolved_false_alarms": 1,
+            "dark_fpr_change": -0.01694915254237288,
+            "dark_change_ci95_conservative_exact": [
+              -0.10334859159339285,
+              0.10076487680355804
+            ],
+            "dark_change_ci95_bootstrap": [
+              -0.05084745762711865,
+              0.0
+            ],
+            "two_sided_exact_mcnemar_p": 1.0,
+            "matched_lighter_fpr_change": 0.01694915254237288,
+            "dark_minus_matched_lighter_change": -0.03389830508474576,
+            "dark_minus_matched_lighter_ci95_paired_bootstrap": [
+              -0.1016949152542373,
+              0.03389830508474576
+            ]
+          }
+        }
+      }
+    }
+  }
+}

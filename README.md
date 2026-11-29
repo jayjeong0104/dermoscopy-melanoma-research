@@ -138,6 +138,22 @@ for the provenance correction and historical experiment records.
 
 ## November development results
 
+### Skin-tone representation and specificity
+
+In a November 27 MILK10k dermoscopy experiment, replacing 74 lighter-skin
+fine-tuning examples with 74 darker-skin examples matched by pathology improved
+specificity on darker skin in both training orders. Of 59 held-out darker-skin
+non-melanomas, the model correctly cleared **7 → 15** in the primary run and
+**8 → 11** in the repeat. Across all 409 melanomas, the same change increased
+misses from **15 → 18** and **9 → 11**, respectively. Overall false alarms rose
+in one run and fell in the other.
+
+These results describe the later natural-sampling development model. Skin-tone
+performance of the downloadable v0.1 model remains unmeasured by this study.
+[Study design, uncertainty and aggregate results](reports/skin_tone_representation_20261127.md)
+
+### Contrast augmentation
+
 The objective is to reduce false alarms while detecting at least 95% of melanomas
 in dermoscopy. In the November 8 pilot, symmetric contrast augmentation caught
 all 145 melanomas on the scored development split and produced 79 extra false
@@ -230,7 +246,7 @@ but that study was not resumed because its features inherit the exposed lineage.
 It is not a validated replacement.
 
 The November studies used a separate [Linux/WSL GPU environment](requirements-study-gpu.txt).
-For the latest pilot, `fit_regime_audit.py` compares fitting and selection lesions,
+For the November 8 contrast pilot, `fit_regime_audit.py` compares fitting and selection lesions,
 `augmentation_preprocessing_audit.py` checks the image pipeline, and
 `contrast_correction_study.py` orchestrates the matched runs. Archived study
 drivers expect the named local manifests, calibration groups, image files and

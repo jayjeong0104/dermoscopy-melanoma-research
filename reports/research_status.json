@@ -156,12 +156,20 @@
     ]
   },
   "november_studies": {
-    "latest_study_date": "2026-11-08",
+    "latest_study_date": "2026-11-27",
     "development_reference": "natural_lesion_20261006",
-    "decision": "reject_contrast_pilot",
-    "seed": 42,
+    "decision": "retain_development_reference",
+    "seed": 20261126,
+    "training_order_repeat_seed": 20261127,
     "clinical_confirmation": false,
-    "study_ledger": "development_findings_20261108.md",
-    "scored_aggregate_results": "contrast_development_20261108.json"
+    "study_ledger": "skin_tone_representation_20261127.md",
+    "scored_aggregate_results": "skin_tone_representation_20261127.json",
+    "previous_contrast_study": {
+      "date": "2026-11-08",
+      "decision": "reject_contrast_pilot",
+      "seed": 42,
+      "study_ledger": "development_findings_20261108.md",
+      "scored_aggregate_results": "contrast_development_20261108.json"
+    }
   }
 }

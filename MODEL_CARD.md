@@ -78,6 +78,17 @@ tone/device fairness is not established. There is no validated image-quality
 gate, abstention system, or out-of-distribution detector. Temperature scaling
 does not establish calibration in a new clinical population.
 
+**Skin-tone evidence.** The November 27 MILK10k experiment used the later
+natural-sampling development checkpoint. The released v0.1 checkpoint still
+lacks a validated skin-tone-specific sensitivity or specificity estimate.
+Diagnosis-matched darker-skin training examples improved darker-group specificity
+in two training orders, with a smaller effect in the repeat. Both mixed-training
+runs missed additional melanomas across MILK10k. Only 15 melanomas were
+available in the darker group, all outside the single darkest category. The
+development training manifest lacks skin-tone labels, so the cause of the
+original false alarms remains unresolved.
+[Study results and limitations](reports/skin_tone_representation_20261127.md)
+
 Historical feature-fusion studies used the exposed lineage and cannot establish
 independent performance gains. The diagnosis-aware follow-up stopped at its
 2,000-iteration solver limit before final fitting/evaluation. Its convergence
