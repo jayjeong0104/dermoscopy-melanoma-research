@@ -1,0 +1,1384 @@
+{
+  "threshold": 0.1,
+  "scored_images": 4866,
+  "scored_lesions": 4866,
+  "manifest_sha256": "4f614e6ad3725b8f89ae7133c450524c2e70364f66738aca40033d7c37b440cd",
+  "lesion_score_file_sha256": "4a261b447fbfd057706a8d56784d7674b2b5141b24e4cec74aa5a61d0142f1e5",
+  "intervals": "Wilson 95% for rates. Newcombe score 95% interval for darker minus lighter absolute rate differences. Fisher tests are unadjusted and two-sided. Inference assumes independent lesions and conditions on the model and selected cases. Patient identifiers are unavailable.",
+  "cohorts": {
+    "primary_nonmetastatic": {
+      "all": {
+        "lesions": 4648,
+        "tp": 373,
+        "fn": 36,
+        "tn": 3266,
+        "fp": 973,
+        "specificity": {
+          "numerator": 3266,
+          "denominator": 4239,
+          "estimate": 0.7704647322481717,
+          "ci95": [
+            0.7575636902035383,
+            0.7828760180096794
+          ]
+        },
+        "melanoma_sensitivity": {
+          "numerator": 373,
+          "denominator": 409,
+          "estimate": 0.9119804400977995,
+          "ci95": [
+            0.8805495049427051,
+            0.9357444810408254
+          ]
+        }
+      },
+      "tone_bands": {
+        "darker_0_1": {
+          "lesions": 80,
+          "tp": 14,
+          "fn": 1,
+          "tn": 30,
+          "fp": 35,
+          "specificity": {
+            "numerator": 30,
+            "denominator": 65,
+            "estimate": 0.46153846153846156,
+            "ci95": [
+              0.34590334122804217,
+              0.5814660073352546
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 14,
+            "denominator": 15,
+            "estimate": 0.9333333333333333,
+            "ci95": [
+              0.7018347012621997,
+              0.9881331045067314
+            ]
+          }
+        },
+        "middle_2_3": {
+          "lesions": 3264,
+          "tp": 262,
+          "fn": 26,
+          "tn": 2368,
+          "fp": 608,
+          "specificity": {
+            "numerator": 2368,
+            "denominator": 2976,
+            "estimate": 0.7956989247311828,
+            "ci95": [
+              0.7808362851082253,
+              0.8097991645698726
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 262,
+            "denominator": 288,
+            "estimate": 0.9097222222222222,
+            "ci95": [
+              0.8710106809783775,
+              0.9376475574832017
+            ]
+          }
+        },
+        "lighter_4_5": {
+          "lesions": 1304,
+          "tp": 97,
+          "fn": 9,
+          "tn": 868,
+          "fp": 330,
+          "specificity": {
+            "numerator": 868,
+            "denominator": 1198,
+            "estimate": 0.7245409015025042,
+            "ci95": [
+              0.6985558440443,
+              0.7490905539489194
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 97,
+            "denominator": 106,
+            "estimate": 0.9150943396226415,
+            "ci95": [
+              0.8464662498497447,
+              0.9546884411458633
+            ]
+          }
+        },
+        "unknown": {
+          "lesions": 0,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        }
+      },
+      "individual_tone_bins": {
+        "0": {
+          "lesions": 3,
+          "tp": 0,
+          "fn": 0,
+          "tn": 2,
+          "fp": 1,
+          "specificity": {
+            "numerator": 2,
+            "denominator": 3,
+            "estimate": 0.6666666666666666,
+            "ci95": [
+              0.20765960080204782,
+              0.9385080552796038
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "1": {
+          "lesions": 77,
+          "tp": 14,
+          "fn": 1,
+          "tn": 28,
+          "fp": 34,
+          "specificity": {
+            "numerator": 28,
+            "denominator": 62,
+            "estimate": 0.45161290322580644,
+            "ci95": [
+              0.3341971316759953,
+              0.5746748753015568
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 14,
+            "denominator": 15,
+            "estimate": 0.9333333333333333,
+            "ci95": [
+              0.7018347012621997,
+              0.9881331045067314
+            ]
+          }
+        },
+        "2": {
+          "lesions": 407,
+          "tp": 103,
+          "fn": 7,
+          "tn": 125,
+          "fp": 172,
+          "specificity": {
+            "numerator": 125,
+            "denominator": 297,
+            "estimate": 0.4208754208754209,
+            "ci95": [
+              0.36608845941245083,
+              0.47768307332694904
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 103,
+            "denominator": 110,
+            "estimate": 0.9363636363636364,
+            "ci95": [
+              0.8744425381178981,
+              0.9688354819855224
+            ]
+          }
+        },
+        "3": {
+          "lesions": 2857,
+          "tp": 159,
+          "fn": 19,
+          "tn": 2243,
+          "fp": 436,
+          "specificity": {
+            "numerator": 2243,
+            "denominator": 2679,
+            "estimate": 0.8372527062336693,
+            "ci95": [
+              0.8227934129099068,
+              0.8507462008674609
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 159,
+            "denominator": 178,
+            "estimate": 0.8932584269662921,
+            "ci95": [
+              0.8393078543694255,
+              0.9305935801436351
+            ]
+          }
+        },
+        "4": {
+          "lesions": 957,
+          "tp": 80,
+          "fn": 5,
+          "tn": 635,
+          "fp": 237,
+          "specificity": {
+            "numerator": 635,
+            "denominator": 872,
+            "estimate": 0.7282110091743119,
+            "ci95": [
+              0.6977298751387888,
+              0.7566902667621214
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 80,
+            "denominator": 85,
+            "estimate": 0.9411764705882353,
+            "ci95": [
+              0.8695856154916024,
+              0.9746148399665875
+            ]
+          }
+        },
+        "5": {
+          "lesions": 347,
+          "tp": 17,
+          "fn": 4,
+          "tn": 233,
+          "fp": 93,
+          "specificity": {
+            "numerator": 233,
+            "denominator": 326,
+            "estimate": 0.7147239263803681,
+            "ci95": [
+              0.6634289444709797,
+              0.7610173955996472
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 17,
+            "denominator": 21,
+            "estimate": 0.8095238095238095,
+            "ci95": [
+              0.5999943530979508,
+              0.9233243494723822
+            ]
+          }
+        }
+      },
+      "darker_minus_lighter": {
+        "specificity": {
+          "estimate": -0.2630024399640426,
+          "ci95": [
+            -0.38121481869167395,
+            -0.14029205143907683
+          ],
+          "fisher_two_sided_p": 1.6175589863915735e-05
+        },
+        "melanoma_sensitivity": {
+          "estimate": 0.01823899371069182,
+          "ci95": [
+            -0.21662119773570315,
+            0.10606171074070389
+          ],
+          "fisher_two_sided_p": 1.0
+        }
+      }
+    },
+    "historical_core_subset": {
+      "all": {
+        "lesions": 4567,
+        "tp": 373,
+        "fn": 36,
+        "tn": 3206,
+        "fp": 952,
+        "specificity": {
+          "numerator": 3206,
+          "denominator": 4158,
+          "estimate": 0.7710437710437711,
+          "ci95": [
+            0.7580261336608124,
+            0.7835610513154018
+          ]
+        },
+        "melanoma_sensitivity": {
+          "numerator": 373,
+          "denominator": 409,
+          "estimate": 0.9119804400977995,
+          "ci95": [
+            0.8805495049427051,
+            0.9357444810408254
+          ]
+        }
+      },
+      "tone_bands": {
+        "darker_0_1": {
+          "lesions": 74,
+          "tp": 14,
+          "fn": 1,
+          "tn": 26,
+          "fp": 33,
+          "specificity": {
+            "numerator": 26,
+            "denominator": 59,
+            "estimate": 0.4406779661016949,
+            "ci95": [
+              0.32150211767612097,
+              0.5671064517084132
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 14,
+            "denominator": 15,
+            "estimate": 0.9333333333333333,
+            "ci95": [
+              0.7018347012621997,
+              0.9881331045067314
+            ]
+          }
+        },
+        "middle_2_3": {
+          "lesions": 3217,
+          "tp": 262,
+          "fn": 26,
+          "tn": 2337,
+          "fp": 592,
+          "specificity": {
+            "numerator": 2337,
+            "denominator": 2929,
+            "estimate": 0.797883236599522,
+            "ci95": [
+              0.7829541825619654,
+              0.8120319510225177
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 262,
+            "denominator": 288,
+            "estimate": 0.9097222222222222,
+            "ci95": [
+              0.8710106809783775,
+              0.9376475574832017
+            ]
+          }
+        },
+        "lighter_4_5": {
+          "lesions": 1276,
+          "tp": 97,
+          "fn": 9,
+          "tn": 843,
+          "fp": 327,
+          "specificity": {
+            "numerator": 843,
+            "denominator": 1170,
+            "estimate": 0.7205128205128205,
+            "ci95": [
+              0.6941098986298658,
+              0.7454724624484369
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 97,
+            "denominator": 106,
+            "estimate": 0.9150943396226415,
+            "ci95": [
+              0.8464662498497447,
+              0.9546884411458633
+            ]
+          }
+        },
+        "unknown": {
+          "lesions": 0,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        }
+      },
+      "individual_tone_bins": {
+        "0": {
+          "lesions": 1,
+          "tp": 0,
+          "fn": 0,
+          "tn": 1,
+          "fp": 0,
+          "specificity": {
+            "numerator": 1,
+            "denominator": 1,
+            "estimate": 1.0,
+            "ci95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "1": {
+          "lesions": 73,
+          "tp": 14,
+          "fn": 1,
+          "tn": 25,
+          "fp": 33,
+          "specificity": {
+            "numerator": 25,
+            "denominator": 58,
+            "estimate": 0.43103448275862066,
+            "ci95": [
+              0.3118179913254485,
+              0.5588189543003725
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 14,
+            "denominator": 15,
+            "estimate": 0.9333333333333333,
+            "ci95": [
+              0.7018347012621997,
+              0.9881331045067314
+            ]
+          }
+        },
+        "2": {
+          "lesions": 394,
+          "tp": 103,
+          "fn": 7,
+          "tn": 119,
+          "fp": 165,
+          "specificity": {
+            "numerator": 119,
+            "denominator": 284,
+            "estimate": 0.41901408450704225,
+            "ci95": [
+              0.3630854858043269,
+              0.4771043180256526
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 103,
+            "denominator": 110,
+            "estimate": 0.9363636363636364,
+            "ci95": [
+              0.8744425381178981,
+              0.9688354819855224
+            ]
+          }
+        },
+        "3": {
+          "lesions": 2823,
+          "tp": 159,
+          "fn": 19,
+          "tn": 2218,
+          "fp": 427,
+          "specificity": {
+            "numerator": 2218,
+            "denominator": 2645,
+            "estimate": 0.8385633270321361,
+            "ci95": [
+              0.8240520829017344,
+              0.8520925742410836
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 159,
+            "denominator": 178,
+            "estimate": 0.8932584269662921,
+            "ci95": [
+              0.8393078543694255,
+              0.9305935801436351
+            ]
+          }
+        },
+        "4": {
+          "lesions": 942,
+          "tp": 80,
+          "fn": 5,
+          "tn": 621,
+          "fp": 236,
+          "specificity": {
+            "numerator": 621,
+            "denominator": 857,
+            "estimate": 0.7246207701283547,
+            "ci95": [
+              0.6937609865903338,
+              0.7534758373974757
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 80,
+            "denominator": 85,
+            "estimate": 0.9411764705882353,
+            "ci95": [
+              0.8695856154916024,
+              0.9746148399665875
+            ]
+          }
+        },
+        "5": {
+          "lesions": 334,
+          "tp": 17,
+          "fn": 4,
+          "tn": 222,
+          "fp": 91,
+          "specificity": {
+            "numerator": 222,
+            "denominator": 313,
+            "estimate": 0.7092651757188498,
+            "ci95": [
+              0.6566625233094198,
+              0.7567934697528237
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 17,
+            "denominator": 21,
+            "estimate": 0.8095238095238095,
+            "ci95": [
+              0.5999943530979508,
+              0.9233243494723822
+            ]
+          }
+        }
+      },
+      "darker_minus_lighter": {
+        "specificity": {
+          "estimate": -0.2798348544111256,
+          "ci95": [
+            -0.40159636956886974,
+            -0.15067883923271594
+          ],
+          "fisher_two_sided_p": 1.2947981467470884e-05
+        },
+        "melanoma_sensitivity": {
+          "estimate": 0.01823899371069182,
+          "ci95": [
+            -0.21662119773570315,
+            0.10606171074070389
+          ],
+          "fisher_two_sided_p": 1.0
+        }
+      }
+    },
+    "biopsy_confirmed_including_metastatic": {
+      "all": {
+        "lesions": 4660,
+        "tp": 375,
+        "fn": 46,
+        "tn": 3266,
+        "fp": 973,
+        "specificity": {
+          "numerator": 3266,
+          "denominator": 4239,
+          "estimate": 0.7704647322481717,
+          "ci95": [
+            0.7575636902035383,
+            0.7828760180096794
+          ]
+        },
+        "melanoma_sensitivity": {
+          "numerator": 375,
+          "denominator": 421,
+          "estimate": 0.8907363420427553,
+          "ci95": [
+            0.857328426372086,
+            0.9170781038033402
+          ]
+        }
+      },
+      "tone_bands": {
+        "darker_0_1": {
+          "lesions": 80,
+          "tp": 14,
+          "fn": 1,
+          "tn": 30,
+          "fp": 35,
+          "specificity": {
+            "numerator": 30,
+            "denominator": 65,
+            "estimate": 0.46153846153846156,
+            "ci95": [
+              0.34590334122804217,
+              0.5814660073352546
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 14,
+            "denominator": 15,
+            "estimate": 0.9333333333333333,
+            "ci95": [
+              0.7018347012621997,
+              0.9881331045067314
+            ]
+          }
+        },
+        "middle_2_3": {
+          "lesions": 3273,
+          "tp": 264,
+          "fn": 33,
+          "tn": 2368,
+          "fp": 608,
+          "specificity": {
+            "numerator": 2368,
+            "denominator": 2976,
+            "estimate": 0.7956989247311828,
+            "ci95": [
+              0.7808362851082253,
+              0.8097991645698726
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 264,
+            "denominator": 297,
+            "estimate": 0.8888888888888888,
+            "ci95": [
+              0.8480651079557262,
+              0.9197811885804148
+            ]
+          }
+        },
+        "lighter_4_5": {
+          "lesions": 1307,
+          "tp": 97,
+          "fn": 12,
+          "tn": 868,
+          "fp": 330,
+          "specificity": {
+            "numerator": 868,
+            "denominator": 1198,
+            "estimate": 0.7245409015025042,
+            "ci95": [
+              0.6985558440443,
+              0.7490905539489194
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 97,
+            "denominator": 109,
+            "estimate": 0.8899082568807339,
+            "ci95": [
+              0.8173772800737439,
+              0.9358919605788926
+            ]
+          }
+        },
+        "unknown": {
+          "lesions": 0,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        }
+      },
+      "individual_tone_bins": {
+        "0": {
+          "lesions": 3,
+          "tp": 0,
+          "fn": 0,
+          "tn": 2,
+          "fp": 1,
+          "specificity": {
+            "numerator": 2,
+            "denominator": 3,
+            "estimate": 0.6666666666666666,
+            "ci95": [
+              0.20765960080204782,
+              0.9385080552796038
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "1": {
+          "lesions": 77,
+          "tp": 14,
+          "fn": 1,
+          "tn": 28,
+          "fp": 34,
+          "specificity": {
+            "numerator": 28,
+            "denominator": 62,
+            "estimate": 0.45161290322580644,
+            "ci95": [
+              0.3341971316759953,
+              0.5746748753015568
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 14,
+            "denominator": 15,
+            "estimate": 0.9333333333333333,
+            "ci95": [
+              0.7018347012621997,
+              0.9881331045067314
+            ]
+          }
+        },
+        "2": {
+          "lesions": 409,
+          "tp": 103,
+          "fn": 9,
+          "tn": 125,
+          "fp": 172,
+          "specificity": {
+            "numerator": 125,
+            "denominator": 297,
+            "estimate": 0.4208754208754209,
+            "ci95": [
+              0.36608845941245083,
+              0.47768307332694904
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 103,
+            "denominator": 112,
+            "estimate": 0.9196428571428571,
+            "ci95": [
+              0.8543044472628575,
+              0.9571494221631002
+            ]
+          }
+        },
+        "3": {
+          "lesions": 2864,
+          "tp": 161,
+          "fn": 24,
+          "tn": 2243,
+          "fp": 436,
+          "specificity": {
+            "numerator": 2243,
+            "denominator": 2679,
+            "estimate": 0.8372527062336693,
+            "ci95": [
+              0.8227934129099068,
+              0.8507462008674609
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 161,
+            "denominator": 185,
+            "estimate": 0.8702702702702703,
+            "ci95": [
+              0.8142265904378507,
+              0.9112496945662922
+            ]
+          }
+        },
+        "4": {
+          "lesions": 960,
+          "tp": 80,
+          "fn": 8,
+          "tn": 635,
+          "fp": 237,
+          "specificity": {
+            "numerator": 635,
+            "denominator": 872,
+            "estimate": 0.7282110091743119,
+            "ci95": [
+              0.6977298751387888,
+              0.7566902667621214
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 80,
+            "denominator": 88,
+            "estimate": 0.9090909090909091,
+            "ci95": [
+              0.8307460942048916,
+              0.9532135785238329
+            ]
+          }
+        },
+        "5": {
+          "lesions": 347,
+          "tp": 17,
+          "fn": 4,
+          "tn": 233,
+          "fp": 93,
+          "specificity": {
+            "numerator": 233,
+            "denominator": 326,
+            "estimate": 0.7147239263803681,
+            "ci95": [
+              0.6634289444709797,
+              0.7610173955996472
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 17,
+            "denominator": 21,
+            "estimate": 0.8095238095238095,
+            "ci95": [
+              0.5999943530979508,
+              0.9233243494723822
+            ]
+          }
+        }
+      },
+      "darker_minus_lighter": {
+        "specificity": {
+          "estimate": -0.2630024399640426,
+          "ci95": [
+            -0.38121481869167395,
+            -0.14029205143907683
+          ],
+          "fisher_two_sided_p": 1.6175589863915735e-05
+        },
+        "melanoma_sensitivity": {
+          "estimate": 0.04342507645259941,
+          "ci95": [
+            -0.1925963582871423,
+            0.13433028816916118
+          ],
+          "fisher_two_sided_p": 1.0
+        }
+      }
+    },
+    "metastatic_cases_only": {
+      "all": {
+        "lesions": 12,
+        "tp": 2,
+        "fn": 10,
+        "tn": 0,
+        "fp": 0,
+        "specificity": {
+          "numerator": 0,
+          "denominator": 0,
+          "estimate": null,
+          "ci95": null
+        },
+        "melanoma_sensitivity": {
+          "numerator": 2,
+          "denominator": 12,
+          "estimate": 0.16666666666666666,
+          "ci95": [
+            0.046965142183853836,
+            0.44803086225297334
+          ]
+        }
+      },
+      "tone_bands": {
+        "darker_0_1": {
+          "lesions": 0,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "middle_2_3": {
+          "lesions": 9,
+          "tp": 2,
+          "fn": 7,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 2,
+            "denominator": 9,
+            "estimate": 0.2222222222222222,
+            "ci95": [
+              0.06322510711784671,
+              0.547411030893011
+            ]
+          }
+        },
+        "lighter_4_5": {
+          "lesions": 3,
+          "tp": 0,
+          "fn": 3,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 3,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.5614970317550454
+            ]
+          }
+        },
+        "unknown": {
+          "lesions": 0,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        }
+      },
+      "individual_tone_bins": {
+        "0": {
+          "lesions": 0,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "1": {
+          "lesions": 0,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "2": {
+          "lesions": 2,
+          "tp": 0,
+          "fn": 2,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 2,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.6576197724933468
+            ]
+          }
+        },
+        "3": {
+          "lesions": 7,
+          "tp": 2,
+          "fn": 5,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 2,
+            "denominator": 7,
+            "estimate": 0.2857142857142857,
+            "ci95": [
+              0.08221892400405678,
+              0.6410655481673806
+            ]
+          }
+        },
+        "4": {
+          "lesions": 3,
+          "tp": 0,
+          "fn": 3,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 3,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.5614970317550454
+            ]
+          }
+        },
+        "5": {
+          "lesions": 0,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        }
+      },
+      "darker_minus_lighter": {
+        "specificity": null,
+        "melanoma_sensitivity": null
+      }
+    },
+    "clinical_assessment_nonmelanomas_only": {
+      "all": {
+        "lesions": 206,
+        "tp": 0,
+        "fn": 0,
+        "tn": 70,
+        "fp": 136,
+        "specificity": {
+          "numerator": 70,
+          "denominator": 206,
+          "estimate": 0.33980582524271846,
+          "ci95": [
+            0.27858674978808473,
+            0.40689008414683436
+          ]
+        },
+        "melanoma_sensitivity": {
+          "numerator": 0,
+          "denominator": 0,
+          "estimate": null,
+          "ci95": null
+        }
+      },
+      "tone_bands": {
+        "darker_0_1": {
+          "lesions": 27,
+          "tp": 0,
+          "fn": 0,
+          "tn": 7,
+          "fp": 20,
+          "specificity": {
+            "numerator": 7,
+            "denominator": 27,
+            "estimate": 0.25925925925925924,
+            "ci95": [
+              0.13170374561907197,
+              0.4467857131455307
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "middle_2_3": {
+          "lesions": 136,
+          "tp": 0,
+          "fn": 0,
+          "tn": 54,
+          "fp": 82,
+          "specificity": {
+            "numerator": 54,
+            "denominator": 136,
+            "estimate": 0.39705882352941174,
+            "ci95": [
+              0.3187421647577285,
+              0.48103109106977365
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "lighter_4_5": {
+          "lesions": 43,
+          "tp": 0,
+          "fn": 0,
+          "tn": 9,
+          "fp": 34,
+          "specificity": {
+            "numerator": 9,
+            "denominator": 43,
+            "estimate": 0.20930232558139536,
+            "ci95": [
+              0.11422834220995605,
+              0.3520564271073644
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "unknown": {
+          "lesions": 0,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 0,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        }
+      },
+      "individual_tone_bins": {
+        "0": {
+          "lesions": 3,
+          "tp": 0,
+          "fn": 0,
+          "tn": 0,
+          "fp": 3,
+          "specificity": {
+            "numerator": 0,
+            "denominator": 3,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.5614970317550454
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "1": {
+          "lesions": 24,
+          "tp": 0,
+          "fn": 0,
+          "tn": 7,
+          "fp": 17,
+          "specificity": {
+            "numerator": 7,
+            "denominator": 24,
+            "estimate": 0.2916666666666667,
+            "ci95": [
+              0.14914648196960872,
+              0.4916769366449663
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "2": {
+          "lesions": 56,
+          "tp": 0,
+          "fn": 0,
+          "tn": 26,
+          "fp": 30,
+          "specificity": {
+            "numerator": 26,
+            "denominator": 56,
+            "estimate": 0.4642857142857143,
+            "ci95": [
+              0.3401985291222378,
+              0.5929581806433882
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "3": {
+          "lesions": 80,
+          "tp": 0,
+          "fn": 0,
+          "tn": 28,
+          "fp": 52,
+          "specificity": {
+            "numerator": 28,
+            "denominator": 80,
+            "estimate": 0.35,
+            "ci95": [
+              0.2545455053487347,
+              0.4591999335119234
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "4": {
+          "lesions": 33,
+          "tp": 0,
+          "fn": 0,
+          "tn": 5,
+          "fp": 28,
+          "specificity": {
+            "numerator": 5,
+            "denominator": 33,
+            "estimate": 0.15151515151515152,
+            "ci95": [
+              0.06650457281607569,
+              0.30919875880442116
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        },
+        "5": {
+          "lesions": 10,
+          "tp": 0,
+          "fn": 0,
+          "tn": 4,
+          "fp": 6,
+          "specificity": {
+            "numerator": 4,
+            "denominator": 10,
+            "estimate": 0.4,
+            "ci95": [
+              0.1681803297062362,
+              0.6873262302663417
+            ]
+          },
+          "melanoma_sensitivity": {
+            "numerator": 0,
+            "denominator": 0,
+            "estimate": null,
+            "ci95": null
+          }
+        }
+      },
+      "darker_minus_lighter": {
+        "specificity": {
+          "estimate": 0.049956933677863885,
+          "ci95": [
+            -0.1414827240801322,
+            0.26020733967336396
+          ],
+          "fisher_two_sided_p": 0.7711573787642946
+        },
+        "melanoma_sensitivity": null
+      }
+    }
+  },
+  "matched_nonmelanoma_specificity": {
+    "pairs_evaluated": 59,
+    "pairs_outside_primary": 0,
+    "darker_correctly_cleared": 26,
+    "lighter_correctly_cleared": 36,
+    "darker_only_correctly_cleared": 11,
+    "lighter_only_correctly_cleared": 21,
+    "specificity_difference_darker_minus_lighter": -0.1694915254237288,
+    "exact_paired_two_sided_p": 0.11018416518345475
+  },
+  "matched_pair_manifest_sha256": "5ed65f5941875ec65f1494bb5a8a17b600b3b55f84ad3e664d4dd5b25bff50db"
+}

@@ -1,3 +1,11 @@
+# November 29, 2026 evaluation of v0.1 on MILK10k
+
+At its published cutoff, the downloadable v0.1 checkpoint falsely flagged 35/65
+darker-tone non-melanomas and 330/1,198 lighter-tone non-melanomas. It detected
+14/15 and 97/106 melanomas in those groups, respectively. The small darker-group
+melanoma sample limits the sensitivity comparison.
+[Full evaluation of the released checkpoint](reports/v01_milk10k_skin_tone_20261129.md)
+
 # November research update
 
 The November studies tested changes to data diversity, sampling, training

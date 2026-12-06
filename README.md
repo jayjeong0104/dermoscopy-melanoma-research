@@ -117,6 +117,27 @@ independent holdouts. Grouping the descendant's splits does not remove that
 earlier exposure. The published artifact and inference recipe remain unchanged
 for historical reproducibility; this code update does not publish newer weights.
 
+### Specificity and melanoma sensitivity by skin tone
+
+On November 29, we tested the downloadable v0.1 checkpoint on 4,648 biopsy-confirmed
+primary lesions from MILK10k, using its published threshold of 0.1. It raised false
+melanoma alarms on **35/65 (53.8%)** darker-tone non-melanomas and **330/1,198
+(27.5%)** lighter-tone non-melanomas. The gap was **26.3 percentage points**
+(95% CI 14.0–38.1). Other skin cancers count as non-melanomas for this endpoint.
+
+| MILK10k skin tone (0 darkest, 5 lightest) | Specificity (correctly unflagged / non-melanomas) | Melanoma sensitivity (detected / melanomas) |
+| --- | ---: | ---: |
+| Darker (0–1) | 46.2% (30/65) | 93.3% (14/15) |
+| Middle (2–3) | 79.6% (2,368/2,976) | 91.0% (262/288) |
+| Lighter (4–5) | 72.5% (868/1,198) | 91.5% (97/106) |
+| Overall | 77.0% (3,266/4,239) | 91.2% (373/409) |
+
+All 15 darker-group melanomas were in category 1. The small sample leaves a
+substantial sensitivity difference possible in either direction. The test held
+the model fixed, so the contribution of training-data representation to the
+false-alarm gap remains unknown.
+[Results for all six tones, confidence intervals, and diagnosis-matched comparison](reports/v01_milk10k_skin_tone_20261129.md)
+
 ## Historical Results from the Exposed Lineage
 
 These are archived observations from the exposed lineage, not independent
@@ -148,8 +169,7 @@ non-melanomas, the model correctly cleared **7 → 15** in the primary run and
 misses from **15 → 18** and **9 → 11**, respectively. Overall false alarms rose
 in one run and fell in the other.
 
-These results describe the later natural-sampling development model. Skin-tone
-performance of the downloadable v0.1 model remains unmeasured by this study.
+These training results describe the later natural-sampling development model.
 [Study design, uncertainty and aggregate results](reports/skin_tone_representation_20261127.md)
 
 ### Contrast augmentation

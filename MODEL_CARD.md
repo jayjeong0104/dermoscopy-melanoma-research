@@ -71,6 +71,22 @@ must not be presented as untouched final confirmation. Validation has been
 reused extensively. No new held-out evaluation was run merely to publish this
 snapshot.
 
+### Released checkpoint on MILK10k dermoscopy
+
+At the published threshold of 0.1, v0.1 detected 373/409 melanomas (91.2%
+sensitivity) and correctly left 3,266/4,239 non-melanomas unflagged (77.0%
+specificity) in a retrospective evaluation of biopsy-confirmed primary lesions.
+Specificity was 46.2% in MILK10k categories 0–1, 79.6% in categories 2–3 and
+72.5% in categories 4–5. The darker group had 26.3 percentage points more false
+alarms than the lighter group (95% CI 14.0–38.1).
+
+The release detected 14/15 darker-group and 97/106 lighter-group melanomas.
+The 95% interval for the sensitivity difference ranged from 21.7 points lower
+to 10.6 points higher in the darker group. The darkest category included no
+melanomas. The image-overlap screen covered the documented checkpoint lineage.
+MILK10k provides no patient identifiers, so patient-level independence could
+not be verified. [Full subgroup evaluation and cohort selection](reports/v01_milk10k_skin_tone_20261129.md)
+
 ## Limitations and Current Experiments
 
 False alarms remain common. Performance changes differ by data source, and skin
@@ -78,9 +94,8 @@ tone/device fairness is not established. There is no validated image-quality
 gate, abstention system, or out-of-distribution detector. Temperature scaling
 does not establish calibration in a new clinical population.
 
-**Skin-tone evidence.** The November 27 MILK10k experiment used the later
-natural-sampling development checkpoint. The released v0.1 checkpoint still
-lacks a validated skin-tone-specific sensitivity or specificity estimate.
+**Training-data representation.** The November 27 MILK10k experiment used the
+later natural-sampling development checkpoint.
 Diagnosis-matched darker-skin training examples improved darker-group specificity
 in two training orders, with a smaller effect in the repeat. Both mixed-training
 runs missed additional melanomas across MILK10k. Only 15 melanomas were

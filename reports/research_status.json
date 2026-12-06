@@ -156,6 +156,7 @@
     ]
   },
   "november_studies": {
+    "scope": "Training experiments on the natural-sampling development checkpoint.",
     "latest_study_date": "2026-11-27",
     "development_reference": "natural_lesion_20261006",
     "decision": "retain_development_reference",
@@ -171,5 +172,27 @@
       "study_ledger": "development_findings_20261108.md",
       "scored_aggregate_results": "contrast_development_20261108.json"
     }
+  },
+  "released_model_evaluation": {
+    "evaluation_date": "2026-11-29",
+    "checkpoint": "melanoma-effnetv2b1-v0.1.0-research",
+    "dataset": "MILK10k",
+    "protocol": "Retrospective lesion-level evaluation of the hash-verified downloadable checkpoint on dermoscopic images. The published eight-view procedure and one threshold applied across skin tones.",
+    "threshold": 0.1,
+    "scored_lesions": 4866,
+    "primary_cohort": "Overlap-screened, unaltered, histopathology-confirmed primary lesions with a known binary diagnosis.",
+    "primary_lesions": 4648,
+    "primary_counts": {
+      "true_positives": 373,
+      "false_negatives": 36,
+      "true_negatives": 3266,
+      "false_positives": 973
+    },
+    "primary_darker_minus_lighter_specificity_percentage_points": -26.3,
+    "primary_darker_minus_lighter_specificity_95ci_percentage_points": [-38.1, -14.0],
+    "interpretation": "False alarms were more frequent in MILK10k categories 0-1 than in 4-5. The study detected 14 of 15 melanomas in categories 0-1 and 97 of 106 in categories 4-5. The small darker-group sample leaves sensitivity differences uncertain. The cause of the false-alarm gap remains unresolved.",
+    "clinical_confirmation": false,
+    "study_report": "v01_milk10k_skin_tone_20261129.md",
+    "scored_aggregate_results": "v01_milk10k_skin_tone_20261129.json"
   }
 }
